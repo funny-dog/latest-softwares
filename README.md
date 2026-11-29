@@ -5,7 +5,7 @@
 > 由 GitHub Actions 每日自动同步上游官方源的**最新版本元数据**。
 > 仓库**不托管二进制安装包**，下载按钮直接跳到上游官方下载链接。
 >
-> 📅 **最后更新**：`2026-11-28 20:44:53` (UTC)　· 共 749 项软件（其中 25 项使用上次数据，标 ⚠️）
+> 📅 **最后更新**：`2026-11-29 08:18:58` (UTC)　· 共 749 项软件（其中 26 项使用上次数据，标 ⚠️）
 
 ---
 
@@ -25,7 +25,7 @@
 
 | 软件 | 最新版本 | 发布日期 | 下载链接 | 来源 |
 |------|---------|---------|---------|------|
-| [**Windows 11**](https://www.microsoft.com/software-download/windows11) | `25H2` | — | [win-x64](https://software.download.prss.microsoft.com/dbazure/Win11_25H2_Chinese_Simplified_x64_v2.iso?t=114403c0-19d4-4a67-9019-50f2b0924c7d&P1=1795985042&P2=602&P3=2&P4=Z%2fusgnIM%2fZqh8qB1G59JWsM6xVSSapUo%2fCJdLiI0pGTa0dUFq1JLJ7%2f0XaatPNVwj414XnQp%2fqudnCRQOphangArI%2fJUypHjY4izOrcseiWnncsrNRu4XGQU6FApHC5rkMwsDb%2ftLUQyIvjK2AQv7QnwzQbkKe1AurO1EUgScoVk%2bMSG8HX5pW5d1ogIeHGbt6kAcEB9C8J3XvMzlhknxlLy%2bMGO4DetV55n6iW3G%2fHEHVH5kXRn3%2b%2bM149Yg%2b6RyLH7zPUgcIhgZg%2fCn0KdUp0q1NKltB4Q34uyhtLyh9v1NG9zuKtnX%2flBaziNScG2g5jdWtZHXR3p2YtDwVMUCw%3d%3d) | Microsoft Software Download (via Fido) |
+| [**Windows 11**](https://www.microsoft.com/software-download/windows11) | `25H2` | — | [win-x64](https://software.download.prss.microsoft.com/dbazure/Win11_25H2_Chinese_Simplified_x64_v2.iso?t=cca563f7-9b40-4430-a2c1-b0532c13d3c4&P1=1796026640&P2=602&P3=2&P4=pl8TQsmh0E%2bShAWDngPLLaV61YsfNg9UPidqfPp4Jh48iYhUdUlRv%2f2LL0AGrIKWpdE%2fTY%2fBHWYyUwCgEvwrIWHZWDSgkHWz%2f5PgqH0XZWTxUFo7cRyzdMNp4u6y4axVzdostWRt6zF9wLtoH0gveHhEJ%2fCYA%2bVat4L64lyOG4eG%2fT3oYPd9gY%2f412p8qRYFCZ6aU6%2bXaiS%2bqrtR34BvrI3MksZRU33y01nlr%2bTez%2bYXbNBuIoOhbdZrUcmND%2bYVJC1VN2b43hqdg2kV%2fBpLfy2Vx7TkDs1iIkbPAAsJGTpxVx8NTLaFlkEfcPtEcoc%2b%2bsiI7WOFwv%2bct5whJgxd4A%3d%3d) | Microsoft Software Download (via Fido) |
 | [**Ubuntu**](https://ubuntu.com/download) | `26.10` | — | [desktop-amd64](https://releases.ubuntu.com/26.10/ubuntu-26.10-desktop-amd64.iso) · [server-amd64](https://releases.ubuntu.com/26.10/ubuntu-26.10-live-server-amd64.iso) · [wsl-amd64](https://ubuntu.com/download) | Ubuntu official releases index |
 | [**Fedora Workstation**](https://fedoraproject.org/workstation/download/) | `45` | — | [workstation-live-x86_64](https://fedoraproject.org/workstation/download/) | Fedora official release directory |
 
@@ -577,7 +577,7 @@
 | [**QGIS**](https://www.qgis.org/) | `4.4.0` | — | [mac](https://www.qgis.org/) · [win-x64](https://qgis.org/downloads/QGIS-OSGeo4W-4.2.3-2.msi) | brew manifest: qgis / winget manifest: OSGeo.QGIS |
 | [**Rambox**](https://rambox.app) | `3.2.0` | — | [win-x64](https://github.com/ramboxapp/download/releases/download/v3.2.0/Rambox-3.2.0-win-x64.exe#/dl.7z) · [mac](https://github.com/ramboxapp/download/releases/download/v3.2.0/Rambox-3.2.0-mac.zip) | scoop manifest: extras/rambox / brew manifest: rambox |
 | [**Sage**](https://www.sagemath.org/) | `10.9,10.9.1` | — | [mac-arm64](https://github.com/3-manifolds/Sage_macOS/releases/download/v10.9.1/SageMath-10.9_arm64.dmg) | brew manifest: sage |
-| [**Scrivener**](https://www.literatureandlatte.com/scrivener/overview) | `3.5.2,17487,11` | — | [mac](https://scrivener.s3.amazonaws.com/mac_updates/Scrivener_11_17487.zip) · win-x64（暂不可用，待核验） | brew manifest: scrivener / winget manifest: LiteratureAndLatte.Scrivener |
+| [**Scrivener**](https://www.literatureandlatte.com/scrivener/overview) | `3.5.2,17487,11` | — | [mac](https://scrivener.s3.amazonaws.com/mac_updates/Scrivener_11_17487.zip) · [win-x64](https://www.literatureandlatte.com/downloads/win-legacy/Scrivener-3160-installer.exe) | brew manifest: scrivener / winget manifest: LiteratureAndLatte.Scrivener |
 | [**Seadrive**](https://www.seafile.com/en/home/) | `3.0.27` | — | [mac](https://sos-ch-dk-2.exo.io/seafile-downloads/seadrive-3.0.27.pkg) · [win-x64](https://sos-ch-dk-2.exo.io/seafile-downloads/seadrive-3.0.27-en.msi) | brew manifest: seadrive / winget manifest: Seafile.Seadrive |
 | [**Skim**](https://skim-app.sourceforge.io/) | `1.7.20` | — | [mac](https://skim-app.sourceforge.io/) | brew manifest: skim |
 | [**SoftMaker FreeOffice**](https://www.freeoffice.com/) | `2024,1238` | — | [mac](https://www.softmaker.net/down/softmaker-freeoffice-2024.pkg) | brew manifest: softmaker-freeoffice |
@@ -684,14 +684,14 @@
 | [**Skype**](https://www.skype.com/get-skype/) | `2026-11-26` | — | [win-x64](https://teams.live.com/free?source=skype) · [mac-universal](https://teams.live.com/free?source=skype) · [linux-x64](https://teams.live.com/free?source=skype) | Microsoft retired Skype downloads; official entry redirects to Teams Free |
 | [**Telegram Desktop**](https://github.com/telegramdesktop/tdesktop) | `7.4.7` | 2026-11-26 | [win-x64](https://github.com/telegramdesktop/tdesktop/releases/download/v7.4.7/td-setup-win-x64-7.4.7.exe) · [win-arm64](https://github.com/telegramdesktop/tdesktop/releases/download/v7.4.7/td-setup-win-arm-7.4.7.exe) · [win-x86](https://github.com/telegramdesktop/tdesktop/releases/download/v7.4.7/td-setup-win-x86-7.4.7.exe) · [mac-universal](https://github.com/telegramdesktop/tdesktop/releases/download/v7.4.7/td-setup-mac-7.4.7.dmg) · [linux-x64](https://github.com/telegramdesktop/tdesktop/releases/download/v7.4.7/td-setup-linux-x64-7.4.7.tar.xz) | GitHub Release: telegramdesktop/tdesktop |
 | [**WeChat**](https://weixin.qq.com) | `4.2.1.11` | — | [win-x64](https://dldir1v6.qq.com/weixin/Universal/Windows/WeChatWin_4.2.1.exe) · [mac-universal](https://dldir1.qq.com/weixin/Universal/Mac/xWeChatMac_universal_4.2.1.12_270604.dmg) | winget manifest: Tencent.WeChat.Universal / brew manifest: wechat |
-| [**QQ**](https://im.qq.com) | `2026-11-28` | — | [mac-universal](https://im.qq.com/macqq/index.shtml) | Official download page; no public version API |
+| [**QQ**](https://im.qq.com) | `2026-11-29` | — | [mac-universal](https://im.qq.com/macqq/index.shtml) | Official download page; no public version API |
 
 
 ### Gaming
 
 | 软件 | 最新版本 | 发布日期 | 下载链接 | 来源 |
 |------|---------|---------|---------|------|
-| [**WeGame**](https://www.wegame.com.cn/) | `2026-11-28` | — | [win-x64](https://www.wegame.com.cn/client/) | Official download page; no public version API |
+| [**WeGame**](https://www.wegame.com.cn/) | `2026-11-29` | — | [win-x64](https://www.wegame.com.cn/client/) | Official download page; no public version API |
 | [**网易 UU 加速器**](https://uu.163.com/) | `2026-11-26` | — | [win-x64](https://uu.163.com/download/) | Official download page; no public version API |
 | [**英雄联盟**](https://lol.qq.com/) | `2026-11-26` | — | [win-x64](https://lol.qq.com/download.shtml) | Official download page; no public version API |
 | [**地下城与勇士**](https://dnf.qq.com/) | `2026-11-26` | — | [win-x64](https://dnf.qq.com/web2015/down.shtml) | Official download page; no public version API |
@@ -788,7 +788,7 @@
 | [**VirtualDJ**](https://virtualdj.com/) | `2026,9746,C02395E7` | — | [mac](https://download.virtualdj.com/b9746/C02395E7/install_virtualdj_2026_b9746_mac.pkg) · [win-x64](https://download.virtualdj.com/b9746/C02395E7/install_virtualdj_2026_b9746_pc.msi) | brew manifest: virtualdj / winget manifest: AtomixProductions.VirtualDJ |
 | [**HandBrake**](https://github.com/HandBrake/HandBrake) | `1.11.2` | 2026-06-07 | [win-x64](https://github.com/HandBrake/HandBrake/releases/download/1.11.2/HandBrake-1.11.2-x86_64-Win_GUI.exe) | GitHub Release: HandBrake/HandBrake |
 | [**FFmpeg**](https://github.com/BtbN/FFmpeg-Builds) | `latest` | 2026-11-28 | [win-x64](https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-win64-gpl.zip) | GitHub Release: BtbN/FFmpeg-Builds |
-| [**IINA**](https://github.com/iina/iina) | `1.5.1` | 2026-11-06 | [mac-arm64](https://github.com/iina/iina/releases/download/v1.5.1/IINA.v1.5.1.dmg) | GitHub Release: iina/iina |
+| [**IINA**](https://github.com/iina/iina) | `1.5.2` | 2026-11-29 | [mac-arm64](https://github.com/iina/iina/releases/download/v1.5.2/IINA.v1.5.2.dmg) | GitHub Release: iina/iina |
 | [**LosslessCut**](https://github.com/mifi/lossless-cut) ⚠️ | `3.70.2` | 2026-10-28 | [win-x64](https://github.com/mifi/lossless-cut/releases/download/v3.70.2/LosslessCut-win-x64.7z) · [linux-x64](https://github.com/mifi/lossless-cut/releases/download/v3.70.2/LosslessCut-linux-x86_64.AppImage) · [mac-universal](https://github.com/mifi/lossless-cut) | GitHub Release: mifi/lossless-cut<br>⚠ mac-universal: 没有匹配 asset pattern 'LosslessCut-mac-universal.pkg' |
 | [**Spotify**](https://www.spotify.com/download/) | `2026-11-26` | — | [win-x64](https://www.spotify.com/download/windows/) · [mac-universal](https://www.spotify.com/download/mac/) | Official Spotify download page; no public version API |
 | [**VLC media player**](https://www.videolan.org/vlc/) | `2026-11-26` | — | [win-x64](https://www.videolan.org/vlc/download-windows.html) · [mac-universal](https://www.videolan.org/vlc/download-macosx.html) · [linux-x64](https://www.videolan.org/vlc/#download) | Official VideoLAN download page; no public version API |
@@ -801,7 +801,7 @@
 | [**GIMP**](https://www.gimp.org/downloads/) | `2026-11-26` | — | [win-x64](https://www.gimp.org/downloads/) | Official project download page; no stable public release asset API |
 | [**Krita**](https://krita.org/en/download/) | `2026-11-26` | — | [win-x64](https://krita.org/en/download/) · [mac-arm64](https://krita.org/en/download/) · [linux-x64](https://krita.org/en/download/) | Official project download page; no stable public release asset API |
 | [**Inkscape**](https://inkscape.org/release/) | `1.4.4` | — | [win-x64](https://media.inkscape.org/dl/resources/file/inkscape-1.4.4_2026-05-05_dcaf3e7-x64.signed_xMx7DJV.msi) · [mac-arm64](https://media.inkscape.org/dl/resources/file/Inkscape-1.4.4_arm64.dmg) · [mac-x64](https://media.inkscape.org/dl/resources/file/Inkscape-1.4.4_x86_64.dmg) | winget manifest: Inkscape.Inkscape / brew manifest: inkscape |
-| [**Blender**](https://www.blender.org/download/) | `5.3.0` | — | [win-x64](https://download.blender.org/release/Blender5.3/blender-5.3.0-windows-x64.msi) · [mac-arm64](https://download.blender.org/release/Blender5.3/blender-5.3.0-macos-arm64.dmg) · [linux-x64](https://download.blender.org/release/Blender5.3/blender-5.3.0-linux-x64.tar.xz) | Blender official download directory |
+| [**Blender**](https://www.blender.org/download/) ⚠️ | `5.3.0` | — | [win-x64](https://download.blender.org/release/Blender5.3/blender-5.3.0-windows-x64.msi) · [mac-arm64](https://download.blender.org/release/Blender5.3/blender-5.3.0-macos-arm64.dmg) · [linux-x64](https://download.blender.org/release/Blender5.3/blender-5.3.0-linux-x64.tar.xz) | Blender official download directory<br>⚠ HTTPSConnectionPool(host='download.blender.org', port=443): Read timed out. (read timeout=30) |
 | [**FreeCAD**](https://www.freecad.org/downloads.php) | `1.1.4` | 2026-09-28 | [win-x64](https://github.com/FreeCAD/FreeCAD/releases/download/1.1.4/FreeCAD_1.1.4-Windows-x86_64-py311-installer.exe) · [mac-arm64](https://github.com/FreeCAD/FreeCAD/releases/download/1.1.4/FreeCAD_1.1.4-macOS-arm64-py311.dmg) · [linux-x64](https://github.com/FreeCAD/FreeCAD/releases/download/1.1.4/FreeCAD_1.1.4-Linux-x86_64-py311.AppImage) | GitHub Release: FreeCAD/FreeCAD |
 | [**darktable**](https://github.com/darktable-org/darktable) | `5.6.2` | 2026-10-04 | [win-x64](https://github.com/darktable-org/darktable/releases/download/release-5.6.2/darktable-5.6.2-win64.exe) · [mac-arm64](https://github.com/darktable-org/darktable/releases/download/release-5.6.2/darktable-5.6.2-arm64.dmg) | GitHub Release: darktable-org/darktable |
 | [**RawTherapee**](https://www.rawtherapee.com/downloads/) | `2026-11-26` | — | [win-x64](https://www.rawtherapee.com/downloads/) | Official project download page; no stable public release asset API |
