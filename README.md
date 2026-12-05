@@ -5,7 +5,7 @@
 > 由 GitHub Actions 每日自动同步上游官方源的**最新版本元数据**。
 > 仓库**不托管二进制安装包**，下载按钮直接跳到上游官方下载链接。
 >
-> 📅 **最后更新**：`2026-12-05 08:46:49` (UTC)　· 共 749 项软件（其中 26 项使用上次数据，标 ⚠️）
+> 📅 **最后更新**：`2026-12-05 21:08:30` (UTC)　· 共 749 项软件（其中 26 项使用上次数据，标 ⚠️）
 
 ---
 
@@ -25,7 +25,7 @@
 
 | 软件 | 最新版本 | 发布日期 | 下载链接 | 来源 |
 |------|---------|---------|---------|------|
-| [**Windows 11**](https://www.microsoft.com/software-download/windows11) | `25H2` | — | [win-x64](https://software.download.prss.microsoft.com/dbazure/Win11_25H2_Chinese_Simplified_x64_v2.iso?t=0870b561-29a3-43aa-81c1-dedde8776f11&P1=1796546761&P2=602&P3=2&P4=G1XERv7287%2f81P9YzRQhuiGeQtKm3VLDDUbuKuxTg%2bo%2bYbzr3xRjNU8mxcIeBsE9ij2d%2bTURq0ap53liTQU9VHj3euMyMtzSUA4OyMNl8st1N5ICiapUBuTlIqrHsRRol9ofqWhRa0DHPs9z%2ffKs3EjZtRinXyQs01wIPcGuiGKGrw02c8dzNUSDeDlx49FJJ5nCKnb07hxTm2tNqfRbT7dRNFFYLNkh1DOqvO3jX9TP86wJXAaKhJiI5gxzwRG2l8hOrT3IcjUOWcZw9ogy4z2peVDBU8nr%2fbuiObhkMcCzBJ0mDWrG78dnNZ8UyA2WYBH9ADRwHYkmSFH3HqCdRQ%3d%3d) | Microsoft Software Download (via Fido) |
+| [**Windows 11**](https://www.microsoft.com/software-download/windows11) | `25H2` | — | [win-x64](https://software.download.prss.microsoft.com/dbazure/Win11_25H2_Chinese_Simplified_x64_v2.iso?t=d48cb76b-25e1-4bf4-84fc-973456e596b8&P1=1796591278&P2=602&P3=2&P4=G1T9HF%2bEBpnYc7xB9fvMTUe5l33paD8dyH0hDbSJcwvUiuAm1oO1wo6fPJYdns%2fkLiyNPosKcjpX%2fkzvvAkNw%2fybcYgozoNg%2bqqVn91kwOYrV%2fGSp8S9NCKNNGRJgdjGFtmE4UIZa6kYwbARgqm1eQIk2YHUTWPqHvSFNw%2fPwcm8yoycZ9gMG3hpPrlp3uzEuaq9tPatr%2bDXaEatHXLdUP0fkOl4r0sVFYUjysbuMXcQhX3kUI8OaYaWfZWpfaMZIUT2kbdWQW3qYBON5hc5ZnSTDfPnF1FdUmSjUl%2fCD58p3rcROQHfHFuRcYjKwPWcYzZyb1h4R8UF7wtMY6mrRw%3d%3d) | Microsoft Software Download (via Fido) |
 | [**Ubuntu**](https://ubuntu.com/download) | `26.10` | — | [desktop-amd64](https://releases.ubuntu.com/26.10/ubuntu-26.10-desktop-amd64.iso) · [server-amd64](https://releases.ubuntu.com/26.10/ubuntu-26.10-live-server-amd64.iso) · [wsl-amd64](https://ubuntu.com/download) | Ubuntu official releases index |
 | [**Fedora Workstation**](https://fedoraproject.org/workstation/download/) | `45` | — | [workstation-live-x86_64](https://fedoraproject.org/workstation/download/) | Fedora official release directory |
 
@@ -542,7 +542,7 @@
 | [**Asana**](https://asana.com/) | `2.12.0` | — | [mac-arm64](https://desktop-downloads.asana.com/darwin_arm64/prod/v2.12.0/Asana-darwin-arm64-2.12.0.zip) · [win-x64](https://desktop-downloads.asana.com/win32_x64/prod/v2.12.0/AsanaSetup.exe) | brew manifest: asana / winget manifest: Asana.Asana |
 | [**Basecamp**](https://basecamp.com/) | `5.2.5` | — | [mac](https://basecamp.com/desktop/Basecamp-5.2.5-mac.zip) · [win-x64](https://basecamp.com/desktop/Basecamp-5.2.5-setup.exe) | brew manifest: basecamp / winget manifest: 37signals.Basecamp |
 | [**Box Drive**](https://www.box.com/drive) | `2.56.271` | — | [mac](https://e3.boxcdn.net/desktop/releases/mac/BoxDrive-2.56.271.pkg) | brew manifest: box-drive |
-| [**BusyCal**](https://busymac.com/busycal/index.html) | `2026.4.8,2026-12-05-07-26-38` | — | [mac](https://downloads.busymac.com/bcl-2026.4.8-2026-12-05-07-26-38.zip) | brew manifest: busycal |
+| [**BusyCal**](https://busymac.com/busycal/index.html) | `2026.4.8,2026-12-05-17-04-28` | — | [mac](https://downloads.busymac.com/bcl-2026.4.8-2026-12-05-17-04-28.zip) | brew manifest: busycal |
 | [**Capacities**](https://capacities.io/) | `1.74.3` | — | [mac-arm64](https://2vks4.upcloudobjects.com/capacities-desktop-app/Capacities-1.74.3-arm64.dmg) | brew manifest: capacities |
 | [**Celestia**](https://celestiaproject.space/) | `1.6.4` | — | [mac](https://github.com/CelestiaProject/Celestia/releases/download/1.6.4/celestia-1.6.4-macOS.zip) | brew manifest: celestia |
 | [**ClickUp**](https://clickup.com/) | `3.5.452,261201b6psn2xzb` | — | [mac-arm64](https://download.todesktop.com/221003ra4tebclw/ClickUp%203.5.452%20-%20Build%20261201b6psn2xzb-arm64.dmg) · [win-x64](https://download.todesktop.com/221003ra4tebclw/ClickUp-3.5.452-build-261201b6psn2xzb-x64.msi) | brew manifest: clickup / winget manifest: ClickUp.ClickUp |
@@ -574,7 +574,7 @@
 | [**PDFgear**](https://www.pdfgear.com) | `3.0.2` | — | [win-x64](https://downloadfiles.pdfgear.com/releases/windows/pdfgear_setup_v3.0.2.exe) | scoop manifest: extras/pdfgear |
 | [**PDFsam Basic**](https://github.com/torakiki/pdfsam) | `6.0.11` | — | [win-x64](https://github.com/torakiki/pdfsam/releases/download/v6.0.11/pdfsam-basic-6.0.11-windows-x64.zip) · [mac-arm64](https://github.com/torakiki/pdfsam/releases/download/v6.0.11/pdfsam-basic-6.0.11-macos-arm64.dmg) · [mac-x64](https://github.com/torakiki/pdfsam/releases/download/v6.0.11/pdfsam-basic-6.0.11-macos-x64.dmg) | scoop manifest: extras/pdfsam / brew manifest: pdfsam-basic |
 | [**Microsoft Power BI Desktop**](https://powerbi.microsoft.com/desktop/) | `2.160.1151.0` | — | [win-x64](https://download.microsoft.com/download/8/8/0/880BCA75-79DD-466A-927D-1ABF1F5454B0/PBIDesktopSetup-2026-11_x64.exe) | winget manifest: Microsoft.PowerBI |
-| [**QGIS**](https://www.qgis.org/) | `4.4.0` | — | [mac](https://www.qgis.org/) · [win-x64](https://qgis.org/downloads/QGIS-OSGeo4W-4.2.3-2.msi) | brew manifest: qgis / winget manifest: OSGeo.QGIS |
+| [**QGIS**](https://www.qgis.org/) | `4.4.0` | — | [mac](https://download.qgis.org/downloads/macos/pr/qgis_pr_final-4_4_0.dmg) · [win-x64](https://qgis.org/downloads/QGIS-OSGeo4W-4.2.3-2.msi) | brew manifest: qgis / winget manifest: OSGeo.QGIS |
 | [**Rambox**](https://rambox.app) | `3.2.0` | — | [win-x64](https://github.com/ramboxapp/download/releases/download/v3.2.0/Rambox-3.2.0-win-x64.exe#/dl.7z) · [mac](https://github.com/ramboxapp/download/releases/download/v3.2.0/Rambox-3.2.0-mac.zip) | scoop manifest: extras/rambox / brew manifest: rambox |
 | [**Sage**](https://www.sagemath.org/) | `10.9,10.9.1` | — | [mac-arm64](https://github.com/3-manifolds/Sage_macOS/releases/download/v10.9.1/SageMath-10.9_arm64.dmg) | brew manifest: sage |
 | [**Scrivener**](https://www.literatureandlatte.com/scrivener/overview) | `3.5.2,17487,11` | — | [mac](https://scrivener.s3.amazonaws.com/mac_updates/Scrivener_11_17487.zip) · [win-x64](https://www.literatureandlatte.com/downloads/win-legacy/Scrivener-3160-installer.exe) | brew manifest: scrivener / winget manifest: LiteratureAndLatte.Scrivener |
@@ -787,7 +787,7 @@
 | [**UltiMaker Cura**](https://ultimaker.com/software/ultimaker-cura) | `5.14.0` | — | [mac-arm64](https://github.com/Ultimaker/Cura/releases/download/5.14.0/UltiMaker-Cura-5.14.0-macos-ARM64.dmg) · [win-x64](https://github.com/Ultimaker/Cura/releases/download/5.14.0/UltiMaker-Cura-5.14.0-win64-X64.msi) | brew manifest: ultimaker-cura / winget manifest: Ultimaker.Cura |
 | [**VirtualDJ**](https://virtualdj.com/) | `2026,9746,C02395E7` | — | [mac](https://download.virtualdj.com/b9746/C02395E7/install_virtualdj_2026_b9746_mac.pkg) · [win-x64](https://download.virtualdj.com/b9746/C02395E7/install_virtualdj_2026_b9746_pc.msi) | brew manifest: virtualdj / winget manifest: AtomixProductions.VirtualDJ |
 | [**HandBrake**](https://github.com/HandBrake/HandBrake) | `1.11.2` | 2026-06-07 | [win-x64](https://github.com/HandBrake/HandBrake/releases/download/1.11.2/HandBrake-1.11.2-x86_64-Win_GUI.exe) | GitHub Release: HandBrake/HandBrake |
-| [**FFmpeg**](https://github.com/BtbN/FFmpeg-Builds) | `latest` | 2026-12-04 | [win-x64](https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-win64-gpl.zip) | GitHub Release: BtbN/FFmpeg-Builds |
+| [**FFmpeg**](https://github.com/BtbN/FFmpeg-Builds) | `latest` | 2026-12-05 | [win-x64](https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-win64-gpl.zip) | GitHub Release: BtbN/FFmpeg-Builds |
 | [**IINA**](https://github.com/iina/iina) | `1.5.2` | 2026-11-29 | [mac-arm64](https://github.com/iina/iina/releases/download/v1.5.2/IINA.v1.5.2.dmg) | GitHub Release: iina/iina |
 | [**LosslessCut**](https://github.com/mifi/lossless-cut) ⚠️ | `3.70.2` | 2026-10-28 | [win-x64](https://github.com/mifi/lossless-cut/releases/download/v3.70.2/LosslessCut-win-x64.7z) · [linux-x64](https://github.com/mifi/lossless-cut/releases/download/v3.70.2/LosslessCut-linux-x86_64.AppImage) · [mac-universal](https://github.com/mifi/lossless-cut) | GitHub Release: mifi/lossless-cut<br>⚠ mac-universal: 没有匹配 asset pattern 'LosslessCut-mac-universal.pkg' |
 | [**Spotify**](https://www.spotify.com/download/) | `2026-12-04` | — | [win-x64](https://www.spotify.com/download/windows/) · [mac-universal](https://www.spotify.com/download/mac/) | Official Spotify download page; no public version API |
