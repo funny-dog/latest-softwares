@@ -5,7 +5,7 @@
 > **Latest version metadata** automatically synced from official upstream sources daily by GitHub Actions.
 > This repository **does not host binary installers** — download buttons link directly to upstream official downloads.
 >
-> 📅 **Last updated**: `2026-12-06 08:32:08` (UTC) · 749 software items (27 using previous data, marked ⚠️)
+> 📅 **Last updated**: `2026-12-06 21:05:21` (UTC) · 749 software items (26 using previous data, marked ⚠️)
 
 ---
 
@@ -25,7 +25,7 @@
 
 | Software | Latest Version | Released | Download | Source |
 |----------|---------------|----------|----------|--------|
-| [**Windows 11**](https://www.microsoft.com/software-download/windows11) | `25H2` | — | [win-x64](https://software.download.prss.microsoft.com/dbazure/Win11_25H2_Chinese_Simplified_x64_v2.iso?t=e0f7bde6-35f4-4a11-980b-370f03948ff8&P1=1796632274&P2=602&P3=2&P4=rtIbgWaOK3HU58TJNpT6b6Ro8H6HYsZ0A8vk81ZDlvW7OL64UWcS9tjq1VVMLwtT4atKvUsQ61jILEul0E7SGu2Pa3Z8bLQc2CdbppyBF5dYHkYxdt5Bint1GPNBEVzpJnZpGX1YhkMoiufZQW9Sg4OLVLcwMEwDrzF0YGw8X9RT8%2bT75FfeawE1SHZRlyvF9SRIEHIIHV0LjOW%2bCRD1BsaqmEHD7chyb9KI2dankZGNq6ZsX7m97qaonKtFd36RCa%2bmKMm6oOzBU9XvRwtIIufgIaGzKtgpaPzqt%2fu7p%2btl1VC03Oycvo9AExKB49lTNCEYOYVvZEIDwjtsD1xv3w%3d%3d) | Microsoft Software Download (via Fido) |
+| [**Windows 11**](https://www.microsoft.com/software-download/windows11) | `25H2` | — | [win-x64](https://software.download.prss.microsoft.com/dbazure/Win11_25H2_Chinese_Simplified_x64_v2.iso?t=02d23706-8d61-41b4-bef1-816ae180f5b8&P1=1796677487&P2=602&P3=2&P4=xMy4tayWPjZmld6vYqsckKmXiURCywkGx1HmR%2bf25rtDfDddBPP%2b1dvmL%2bP2OejGXFj0szfGgh5njkP4JrkjtbxDci2d68l8KY%2bsDUx1IrM3aujmErn%2fsP9LOh1MqxoYFeiCDhPpqAVX7jqQmyS8caSfC7awXB3iFOl5hOP2OK48XWn%2byk946zP9ffMZD8ho9DjvMDuVDWNsbG%2fODF8lcniWHDkibSZ6jT5ziycwQsz58Y0ejnmC7Mb%2bLPHGdamReUVwQY6viBReDRd06bllOPbOjhzOXgN2RUkUDasf%2fbHcf7n4gWpwr%2fqbbPJngGjPTa5vyOHRGOWgTU2V0WSXZA%3d%3d) | Microsoft Software Download (via Fido) |
 | [**Ubuntu**](https://ubuntu.com/download) | `26.10` | — | [desktop-amd64](https://releases.ubuntu.com/26.10/ubuntu-26.10-desktop-amd64.iso) · [server-amd64](https://releases.ubuntu.com/26.10/ubuntu-26.10-live-server-amd64.iso) · [wsl-amd64](https://ubuntu.com/download) | Ubuntu official releases index |
 | [**Fedora Workstation**](https://fedoraproject.org/workstation/download/) | `45` | — | [workstation-live-x86_64](https://fedoraproject.org/workstation/download/) | Fedora official release directory |
 
@@ -81,7 +81,7 @@
 
 | Software | Latest Version | Released | Download | Source |
 |----------|---------------|----------|----------|--------|
-| [**biliup**](https://github.com/biliup/biliup) ⚠️ | `1.3.7` | 2026-12-03 | [win-x64](https://github.com/biliup/biliup/releases/download/v1.3.7/biliupR-v1.3.7-x86_64-windows.zip) · [linux-x64](https://github.com/biliup/biliup/releases/download/v1.3.7/biliupR-v1.3.7-x86_64-linux.tar.xz) · [mac-x64](https://github.com/biliup/biliup) | GitHub Release: biliup/biliup<br>⚠ biliup/biliup@v1.3.8: 没有任何 asset 匹配配置的 pattern，现有 asset: []...<br>⚠ mac-x64: 没有匹配 asset pattern 'biliupR-*-x86_64-macos.tar.xz' |
+| [**biliup**](https://github.com/biliup/biliup) ⚠️ | `1.3.8` | 2026-12-06 | [win-x64](https://github.com/biliup/biliup/releases/download/v1.3.8/biliupR-v1.3.8-x86_64-windows.zip) · [linux-x64](https://github.com/biliup/biliup/releases/download/v1.3.8/biliupR-v1.3.8-x86_64-linux.tar.xz) · [mac-x64](https://github.com/biliup/biliup) | GitHub Release: biliup/biliup<br>⚠ mac-x64: 没有匹配 asset pattern 'biliupR-*-x86_64-macos.tar.xz' |
 | [**迅雷**](https://www.xunlei.com/) ⚠️ | `2026-11-26` | — | [win-x64](https://www.xunlei.com/) | Official download page; no public version API<br>⚠ WinGet installer manifest is missing or ambiguous |
 | [**DownloadHelper CoApp**](https://www.downloadhelper.net/install-coapp-v2) | `2.0.19.0` | — | [win-x64](https://github.com/aclap-dev/vdhcoapp/releases/download/v2.0.19/vdhcoapp-windows-x86_64-installer.exe) | winget manifest: ACLAP.DownloadHelperCoApp |
 
@@ -331,7 +331,7 @@
 | [**Arq**](https://www.arqbackup.com/) | `7.53` | — | [mac](https://www.arqbackup.com/download/arqbackup/Arq7.53.pkg) · [win-x86](https://www.arqbackup.com/download/arqbackup/Arq7.53.0.0.msi) | brew manifest: arq / winget manifest: HaystackSoftware.Arq |
 | [**Backblaze**](https://backblaze.com/) | `10.0.4.1082` | — | [mac](https://secure.backblaze.com/api/install_backblaze?file=bzinstall-mac-10.0.4.1082.dmg) | brew manifest: backblaze |
 | [**Bartender**](https://www.macbartender.com/) | `7.3.0` | — | [mac](https://downloads.macbartender.com/Bartender7/updates/7-3-0/Bartender%207.zip) | brew manifest: bartender |
-| [**BetterTouchTool**](https://folivora.ai/) | `6.1211,2026120205` | — | [mac](https://folivora.ai/releases/btt6.1211-2026120205.zip) | brew manifest: bettertouchtool |
+| [**BetterTouchTool**](https://folivora.ai/) | `6.1216,2026120602` | — | [mac](https://folivora.ai/releases/btt6.1216-2026120602.zip) | brew manifest: bettertouchtool |
 | [**BlockBlock**](https://objective-see.org/products/blockblock.html) | `2.5.2` | — | [mac](https://github.com/objective-see/BlockBlock/releases/download/v2.5.2/BlockBlock_2.5.2.zip) | brew manifest: blockblock |
 | [**Carbon Copy Cloner**](https://bombich.com/) | `7.2.2,8450` | — | [mac](https://files.bombich.com/ccc-7.2.2.8450.zip) | brew manifest: carbon-copy-cloner |
 | [**ChronoSync**](https://www.econtechnologies.com/) | `12.0.4` | — | [mac](https://downloads.econtechnologies.com/CS4_Download.dmg) | brew manifest: chronosync |
@@ -362,7 +362,7 @@
 | [**Shottr**](https://shottr.cc/) | `1.10.0b` | — | [mac](https://shottr.cc/dl/Shottr-1.10.0b.dmg) | brew manifest: shottr |
 | [**SuperDuper!**](https://www.shirt-pocket.com/superduper4.php) | `4.0.12` | — | [mac](https://www.shirt-pocket.com/downloads/SuperDuper-4.0.12.dmg) | brew manifest: superduper |
 | [**Suspicious Package**](https://www.mothersruin.com/software/SuspiciousPackage/) | `4.8` | — | [mac](https://www.mothersruin.com/software/archives/SuspiciousPackage-4.8.dmg) | brew manifest: suspicious-package |
-| [**Syncovery**](https://www.syncovery.com/) | `12.11.2` | — | [mac](https://www.syncovery.com/release/SyncoveryMac12.11.2-Apple.dmg) | brew manifest: syncovery |
+| [**Syncovery**](https://www.syncovery.com/) | `12.11.5` | — | [mac](https://www.syncovery.com/release/SyncoveryMac12.11.5-Apple.dmg) | brew manifest: syncovery |
 | [**TestDisk**](https://www.cgsecurity.org/wiki/TestDisk) | `7.2` | — | [win](https://www.cgsecurity.org/testdisk-7.2.win.zip) | scoop manifest: extras/testdisk |
 | [**Total Commander**](https://www.ghisler.com) | `11.58` | — | [win-x64](https://totalcommander.ch/1158/tcmd1158x64.exe) | scoop manifest: extras/totalcommander |
 | [**Yoink**](https://eternalstorms.at/yoink/mac/) | `3.7.6` | — | [mac](https://downloads.eternalstorms.at/Yoink.zip) | brew manifest: yoink |
@@ -501,7 +501,7 @@
 | Software | Latest Version | Released | Download | Source |
 |----------|---------------|----------|----------|--------|
 | [**Vaultwarden**](https://github.com/dani-garcia/vaultwarden) | `2026-12-04` | — | [linux-x64](https://github.com/dani-garcia/vaultwarden) | Official Vaultwarden project page; deployed as container |
-| [**火绒安全**](https://www.huorong.cn/) | `6.0.13.4` | — | [win-x64](https://down-tencent.huorong.cn/sysdiag-all-x64-6.0.13.4-2026.12.04.1.exe) · [win-x86](https://down-tencent.huorong.cn/sysdiag-all-x86-6.0.13.4-2026.12.04.1.exe) · [win-arm64](https://down-tencent.huorong.cn/sysdiag-all-arm64-6.0.13.4-2026.12.04.1.exe) | HTTP redirect/header probe |
+| [**火绒安全**](https://www.huorong.cn/) | `6.0.13.4` | — | [win-x64](https://down-tencent.huorong.cn/sysdiag-all-x64-6.0.13.4-2026.12.06.1.exe) · [win-x86](https://down-tencent.huorong.cn/sysdiag-all-x86-6.0.13.4-2026.12.06.1.exe) · [win-arm64](https://down-tencent.huorong.cn/sysdiag-all-arm64-6.0.13.4-2026.12.06.1.exe) | HTTP redirect/header probe |
 | [**腾讯电脑管家**](https://guanjia.qq.com/) | `2026-12-04` | — | [win-x64](https://guanjia.qq.com/) | Official download page; no public version API |
 | [**360 安全卫士**](https://www.360.cn/) | `2026-12-04` | — | [win-x64](https://www.360.cn/) | Official download page; no public version API |
 | [**age**](https://github.com/FiloSottile/age) | `1.4.0` | 2026-12-01 | [win-x64](https://github.com/FiloSottile/age/releases/download/v1.4.0/age-v1.4.0-windows-amd64.zip) · [mac-arm64](https://github.com/FiloSottile/age/releases/download/v1.4.0/age-v1.4.0-darwin-arm64.tar.gz) · [linux-x64](https://github.com/FiloSottile/age/releases/download/v1.4.0/age-v1.4.0-linux-amd64.tar.gz) | GitHub Release: FiloSottile/age |
@@ -787,7 +787,7 @@
 | [**UltiMaker Cura**](https://ultimaker.com/software/ultimaker-cura) | `5.14.0` | — | [mac-arm64](https://github.com/Ultimaker/Cura/releases/download/5.14.0/UltiMaker-Cura-5.14.0-macos-ARM64.dmg) · [win-x64](https://github.com/Ultimaker/Cura/releases/download/5.14.0/UltiMaker-Cura-5.14.0-win64-X64.msi) | brew manifest: ultimaker-cura / winget manifest: Ultimaker.Cura |
 | [**VirtualDJ**](https://virtualdj.com/) | `2026,9746,C02395E7` | — | [mac](https://download.virtualdj.com/b9746/C02395E7/install_virtualdj_2026_b9746_mac.pkg) · [win-x64](https://download.virtualdj.com/b9746/C02395E7/install_virtualdj_2026_b9746_pc.msi) | brew manifest: virtualdj / winget manifest: AtomixProductions.VirtualDJ |
 | [**HandBrake**](https://github.com/HandBrake/HandBrake) | `1.11.2` | 2026-06-07 | [win-x64](https://github.com/HandBrake/HandBrake/releases/download/1.11.2/HandBrake-1.11.2-x86_64-Win_GUI.exe) | GitHub Release: HandBrake/HandBrake |
-| [**FFmpeg**](https://github.com/BtbN/FFmpeg-Builds) | `latest` | 2026-12-05 | [win-x64](https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-win64-gpl.zip) | GitHub Release: BtbN/FFmpeg-Builds |
+| [**FFmpeg**](https://github.com/BtbN/FFmpeg-Builds) | `latest` | 2026-12-06 | [win-x64](https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-win64-gpl.zip) | GitHub Release: BtbN/FFmpeg-Builds |
 | [**IINA**](https://github.com/iina/iina) | `1.5.2` | 2026-11-29 | [mac-arm64](https://github.com/iina/iina/releases/download/v1.5.2/IINA.v1.5.2.dmg) | GitHub Release: iina/iina |
 | [**LosslessCut**](https://github.com/mifi/lossless-cut) ⚠️ | `3.70.2` | 2026-10-28 | [win-x64](https://github.com/mifi/lossless-cut/releases/download/v3.70.2/LosslessCut-win-x64.7z) · [linux-x64](https://github.com/mifi/lossless-cut/releases/download/v3.70.2/LosslessCut-linux-x86_64.AppImage) · [mac-universal](https://github.com/mifi/lossless-cut) | GitHub Release: mifi/lossless-cut<br>⚠ mac-universal: 没有匹配 asset pattern 'LosslessCut-mac-universal.pkg' |
 | [**Spotify**](https://www.spotify.com/download/) | `2026-12-04` | — | [win-x64](https://www.spotify.com/download/windows/) · [mac-universal](https://www.spotify.com/download/mac/) | Official Spotify download page; no public version API |
@@ -835,7 +835,7 @@
 | [**Orion Browser**](https://browser.kagi.com/) | `1.1.4,153` | — | [mac](https://cdn.kagi.com/updates/26_0/153.zip) | brew manifest: orion |
 | [**Pale Moon**](https://www.palemoon.org) | `35.0.3` | — | [win-x64](https://rm-eu.palemoon.org/release/Palemoon-Portable-35.0.3.win64.exe#/palemoon.7z) · [mac](https://rm-us.palemoon.org/release/palemoon-35.0.3.arm64.dmg) | scoop manifest: extras/palemoon / brew manifest: pale-moon |
 | [**SeaMonkey**](https://www.seamonkey-project.org) | `2.53.24` | — | [win-x64](https://archive.seamonkey-project.org/releases/2.53.24/win64/en-US/seamonkey-2.53.24.en-US.win64.installer.exe#/dl.7z) | scoop manifest: extras/seamonkey |
-| [**Waterfox**](https://www.waterfox.net) | `6.7.9` | — | [win-x64](https://cdn1.waterfox.net/waterfox/releases/6.7.9/WINNT_x86_64/Waterfox%20Setup%206.7.9.exe#/dl.7z) · [mac-arm64](https://cdn1.waterfox.net/waterfox/releases/6.7.9/Darwin_x86_64-aarch64/Waterfox%206.7.9.dmg) · [mac-x64](https://cdn1.waterfox.net/waterfox/releases/6.7.9/Darwin_x86_64-aarch64/Waterfox%206.7.9.dmg) | scoop manifest: extras/waterfox / brew manifest: waterfox |
+| [**Waterfox**](https://www.waterfox.net) | `6.7.10` | — | [win-x64](https://cdn1.waterfox.net/waterfox/releases/6.7.10/WINNT_x86_64/Waterfox%20Setup%206.7.10.exe#/dl.7z) · [mac-arm64](https://cdn1.waterfox.net/waterfox/releases/6.7.10/Darwin_x86_64-aarch64/Waterfox%206.7.10.dmg) · [mac-x64](https://cdn1.waterfox.net/waterfox/releases/6.7.10/Darwin_x86_64-aarch64/Waterfox%206.7.10.dmg) | scoop manifest: extras/waterfox / brew manifest: waterfox |
 | [**Wavebox**](https://wavebox.io/) | `158.3.43.2` | — | [mac-arm64](https://download.wavebox.app/stable/macarm64/Wavebox_158.3.43.2.zip) | brew manifest: wavebox |
 | [**Zen Browser**](https://github.com/zen-browser/desktop) | `1.25.1b` | 2026-12-05 | [win-x64](https://github.com/zen-browser/desktop/releases/download/1.25.1b/zen.installer.exe) | GitHub Release: zen-browser/desktop |
 | [**Mozilla Firefox**](https://www.mozilla.org/firefox/new/) | `161.0.1` | — | [win-x64](https://download.mozilla.org/?product=firefox-latest-ssl&os=win64&lang=en-US) · [mac-universal](https://download.mozilla.org/?product=firefox-latest-ssl&os=osx&lang=en-US) · [linux-x64](https://download.mozilla.org/?product=firefox-latest-ssl&os=linux64&lang=en-US) | Mozilla product-details API |
