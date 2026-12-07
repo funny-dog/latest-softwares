@@ -2697,3 +2697,56 @@ packages:
   desc_en: Real-time in-memory micropatching security agent for Windows vulnerabilities
   source_ids:
     winget: ACROSSecurity.0patch
+- id: opencv
+  name: opencv
+  category: Utilities
+  editions:
+  - cn
+  - intl
+  homepage: https://opencv.org
+  fetcher: github_release
+  args:
+    repo: opencv/opencv
+    assets:
+    - platform: win-x64
+      pattern: opencv-*-windows.exe
+  desc_cn: 开源计算机视觉库
+  desc_en: Open Source Computer Vision Library
+- id: agentsview
+  name: agentsview
+  category: Utilities
+  editions:
+  - cn
+  - intl
+  homepage: https://agentsview.io
+  fetcher: package_manifest
+  args:
+    provider: scoop
+    package: main/agentsview
+    platforms:
+    - platform: win-x64
+  desc_cn: 针对编码代理的本地优先会话搜索、分析、洞察和代币使用统计数据。
+  desc_en: Local-first session search, analytics, insights, and token use statistics
+    for coding agents.
+  source_ids:
+    scoop: main/agentsview
+    brew: agentsview
+- id: android-cli
+  name: android-cli
+  category: Utilities
+  editions:
+  - cn
+  - intl
+  homepage: https://developer.android.com/tools/agents/android-cli
+  fetcher: package_manifest
+  args:
+    provider: scoop
+    package: main/android-cli
+    platforms:
+    - platform: win-x64
+  desc_cn: 用于高效 Android 开发的命令行界面，提供对官方工具、技能和知识的访问，以实现以代理为先的工作流程和自动化。
+  desc_en: Command-line interface for efficient Android development, providing access
+    to official tools, skills, and knowledge for agent-first workflows and automation.
+  source_ids:
+    scoop: main/android-cli
+    brew: android-cli
