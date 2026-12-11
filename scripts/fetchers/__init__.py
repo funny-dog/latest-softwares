@@ -24,6 +24,7 @@ from . import (
 from . import nvidia_app, qq, wechat, yy
 from . import package_manifest, aliyundrive
 from . import blender
+from . import virtualbox
 from . import linux_store, redirect_probe, updater_feed
 
 
@@ -52,6 +53,7 @@ FETCHERS: dict[str, Callable[[dict], FetchResult]] = {
     "ubuntu_releases": ubuntu.fetch,
     "fedora_releases": fedora.fetch,
     "blender_official": blender.fetch,
+    "virtualbox_official": virtualbox.fetch,
 }
 
 

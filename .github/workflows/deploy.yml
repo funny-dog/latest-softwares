@@ -95,7 +95,19 @@ jobs:
         env:
           FASTAPI_CLOUD_TOKEN: ${{ secrets.FASTAPI_CLOUD_TOKEN }}
           FASTAPI_CLOUD_APP_ID: ${{ secrets.FASTAPI_CLOUD_APP_ID }}
-        run: fastapi deploy
+        run: |
+          code=0
+          for attempt in 1 2; do
+            if fastapi deploy; then
+              exit 0
+            fi
+            code=$?
+            echo "fastapi deploy failed (exit $code, attempt $attempt/2)" >&2
+            if [ "$attempt" -lt 2 ]; then
+              sleep 10
+            fi
+          done
+          exit "$code"
 
       - name: Summary
         run: |

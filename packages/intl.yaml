@@ -4865,19 +4865,17 @@ packages:
   editions:
   - intl
   homepage: https://www.virtualbox.org/wiki/Downloads
-  fetcher: download_page
+  fetcher: virtualbox_official
   args:
-    source: Official VirtualBox downloads page; no public version API
     platforms:
     - platform: win-x64
-      download_url: https://www.virtualbox.org/wiki/Downloads
-      link_kind: landing_page
-    - platform: mac-universal
-      download_url: https://www.virtualbox.org/wiki/Downloads
-      link_kind: landing_page
+      pattern: VirtualBox-{version}-*-Win.exe
+    - platform: mac-arm64
+      pattern: VirtualBox-{version}-*-macOSArm64.dmg
+    - platform: mac-x64
+      pattern: VirtualBox-{version}-*-OSX.dmg
     - platform: linux-x64
-      download_url: https://www.virtualbox.org/wiki/Downloads
-      link_kind: landing_page
+      pattern: VirtualBox-{version}-*-Linux_amd64.run
   desc_cn: Oracle 开源虚拟机软件，在一台电脑上运行多个操作系统
   desc_en: Open-source virtualization software by Oracle to run multiple OS on one
     machine

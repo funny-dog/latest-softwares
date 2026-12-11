@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import pytest
 
-from scripts.fetchers import blender, download_page, fedora, firefox, nodejs, ubuntu
+from scripts.fetchers import blender, download_page, fedora, firefox, nodejs, ubuntu, virtualbox
 
 
 def test_firefox_fetcher_uses_mozilla_product_details(monkeypatch):
@@ -297,3 +297,81 @@ def test_download_page_fetcher_marks_sync_date_and_preserves_link_kind():
     assert result.version_kind == "sync_date"
     assert result.version_source == "UTC sync date; no public version API"
     assert result.assets[0].link_kind == "direct"
+
+
+def test_virtualbox_fetcher_reads_latest_txt_and_directory(monkeypatch):
+    """virtualbox.org wiki 在 CI IP 上会返回 410，改为解析 download.virtualbox.org。"""
+    responses = {
+        virtualbox.LATEST_URL: "7.2.22\n",
+        "https://download.virtualbox.org/virtualbox/7.2.22/": """
+            <a href="../">../</a>
+            <a href="VirtualBox-7.2.22-175245-Win.exe">win</a>
+            <a href="VirtualBox-7.2.22-175245-macOSArm64.dmg">mac arm64</a>
+            <a href="VirtualBox-7.2.22-175245-OSX.dmg">mac x64</a>
+            <a href="VirtualBox-7.2.22-175245-Linux_amd64.run">linux</a>
+            <a href="SHA256SUMS">checksum</a>
+        """,
+    }
+
+    class Response:
+        def __init__(self, text: str):
+            self.text = text
+
+        def raise_for_status(self):
+            return None
+
+    monkeypatch.setattr(virtualbox, "get", lambda url, **_: Response(responses[url]))
+
+    result = virtualbox.fetch(
+        {
+            "platforms": [
+                {"platform": "win-x64", "pattern": "VirtualBox-{version}-*-Win.exe"},
+                {"platform": "mac-arm64", "pattern": "VirtualBox-{version}-*-macOSArm64.dmg"},
+                {"platform": "mac-x64", "pattern": "VirtualBox-{version}-*-OSX.dmg"},
+                {"platform": "linux-x64", "pattern": "VirtualBox-{version}-*-Linux_amd64.run"},
+            ],
+        }
+    )
+
+    assert result.version == "7.2.22"
+    assert result.version_source == virtualbox.VERSION_SOURCE
+    assert [asset.platform for asset in result.assets] == [
+        "win-x64",
+        "mac-arm64",
+        "mac-x64",
+        "linux-x64",
+    ]
+    assert all(asset.link_kind == "direct" for asset in result.assets)
+    assert result.assets[0].filename == "VirtualBox-7.2.22-175245-Win.exe"
+    assert result.assets[0].url == (
+        "https://download.virtualbox.org/virtualbox/7.2.22/VirtualBox-7.2.22-175245-Win.exe"
+    )
+
+
+def test_virtualbox_fetcher_rejects_missing_or_ambiguous_pattern(monkeypatch):
+    responses = {
+        virtualbox.LATEST_URL: "7.2.22\n",
+        "https://download.virtualbox.org/virtualbox/7.2.22/": """
+            <a href="VirtualBox-7.2.22-175245-Win.exe">a</a>
+            <a href="VirtualBox-7.2.22-175246-Win.exe">b</a>
+        """,
+    }
+
+    class Response:
+        def __init__(self, text: str):
+            self.text = text
+
+        def raise_for_status(self):
+            return None
+
+    monkeypatch.setattr(virtualbox, "get", lambda url, **_: Response(responses[url]))
+
+    with pytest.raises(virtualbox.FetchError):
+        virtualbox.fetch(
+            {"platforms": [{"platform": "win-x64", "pattern": "VirtualBox-{version}-*-Win.exe"}]}
+        )
+
+    with pytest.raises(virtualbox.FetchError):
+        virtualbox.fetch(
+            {"platforms": [{"platform": "linux-x64", "pattern": "VirtualBox-{version}-*-Linux_amd64.run"}]}
+        )
