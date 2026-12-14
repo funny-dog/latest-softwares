@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-13T22:37:05+00:00",
+  "generated_at": "2026-12-14T15:18:41+00:00",
   "configured": 749,
   "published": 749,
-  "stale_packages": 26,
-  "verified_assets": 1617,
-  "unavailable_assets": 11,
+  "stale_packages": 27,
+  "verified_assets": 1618,
+  "unavailable_assets": 10,
   "required_total": 344,
   "required_covered": 343,
   "required_coverage": 0.997093023255814,
@@ -60,13 +60,6 @@
       "issues": [
         "unverified_or_unavailable:mac-x64",
         "unverified_or_unavailable:win-x64"
-      ]
-    },
-    {
-      "id": "tongyi",
-      "required": false,
-      "issues": [
-        "unverified_or_unavailable:mac-x64"
       ]
     },
     {
