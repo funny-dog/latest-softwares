@@ -2696,3 +2696,148 @@ packages:
   desc_en: Real-time in-memory micropatching security agent for Windows vulnerabilities
   source_ids:
     winget: ACROSSecurity.0patch
+- id: caddy
+  name: caddy
+  category: Network & Proxy
+  editions:
+  - cn
+  - intl
+  homepage: https://caddyserver.com
+  fetcher: package_manifest
+  args:
+    provider: scoop
+    package: main/caddy
+    platforms:
+    - platform: win-x64
+  desc_cn: 'TODO: 待人工补充中文描述'
+  desc_en: HTTP/2 web server with automatic HTTPS
+  source_ids:
+    scoop: main/caddy
+- id: codegraph
+  name: codegraph
+  category: Utilities
+  editions:
+  - cn
+  - intl
+  homepage: https://colbymchenry.github.io/codegraph/
+  fetcher: package_manifest
+  args:
+    provider: scoop
+    package: main/codegraph
+    platforms:
+    - platform: win-x64
+  desc_cn: 'TODO: 待人工补充中文描述'
+  desc_en: Pre-indexed code knowledge graph, auto syncs on code changes, for Claude
+    Code, Codex, Gemini, Cursor, OpenCode, AntiGravity, Kiro, CoPilot, and Hermes
+    Agent — fewer tokens, fewer tool calls, 100% local
+  source_ids:
+    scoop: main/codegraph
+- id: act
+  name: act
+  category: Cloud & DevOps
+  editions:
+  - cn
+  - intl
+  homepage: https://nektosact.com
+  fetcher: package_manifest
+  args:
+    provider: scoop
+    package: main/act
+    platforms:
+    - platform: win-x64
+  desc_cn: 'TODO: 待人工补充中文描述'
+  desc_en: Local Github actions runner.
+  source_ids:
+    scoop: main/act
+- id: agentsview
+  name: agentsview
+  category: Utilities
+  editions:
+  - cn
+  - intl
+  homepage: https://agentsview.io
+  fetcher: package_manifest
+  args:
+    provider: scoop
+    package: main/agentsview
+    platforms:
+    - platform: win-x64
+  desc_cn: 'TODO: 待人工补充中文描述'
+  desc_en: Local-first session search, analytics, insights, and token use statistics
+    for coding agents.
+  source_ids:
+    scoop: main/agentsview
+    brew: agentsview
+- id: android-cli
+  name: android-cli
+  category: Utilities
+  editions:
+  - cn
+  - intl
+  homepage: https://developer.android.com/tools/agents/android-cli
+  fetcher: package_manifest
+  args:
+    provider: scoop
+    package: main/android-cli
+    platforms:
+    - platform: win-x64
+  desc_cn: 'TODO: 待人工补充中文描述'
+  desc_en: Command-line interface for efficient Android development, providing access
+    to official tools, skills, and knowledge for agent-first workflows and automation.
+  source_ids:
+    scoop: main/android-cli
+    brew: android-cli
+- id: actual
+  name: Actual
+  category: Security & Privacy
+  editions:
+  - cn
+  - intl
+  homepage: https://actualbudget.org/
+  fetcher: package_manifest
+  args:
+    provider: brew
+    package: actual
+    platforms:
+    - platform: mac-arm64
+  desc_cn: 'TODO: 待人工补充中文描述'
+  desc_en: Privacy-focused app for managing your finances
+  source_ids:
+    brew: actual
+    winget: ActualBudget.ActualBudget
+- id: antigravity-cli
+  name: antigravity-cli
+  category: Developer Tools
+  editions:
+  - cn
+  - intl
+  homepage: https://antigravity.google/product/antigravity-cli
+  fetcher: package_manifest
+  args:
+    provider: scoop
+    package: main/antigravity-cli
+    platforms:
+    - platform: win-x64
+  desc_cn: 'TODO: 待人工补充中文描述'
+  desc_en: The terminal-first surface to interact with Antigravity agents.
+  source_ids:
+    scoop: main/antigravity-cli
+    brew: antigravity-cli
+- id: chromaprint
+  name: Chromaprint
+  category: Media Players
+  editions:
+  - cn
+  - intl
+  homepage: https://acoustid.org/chromaprint
+  fetcher: package_manifest
+  args:
+    provider: winget
+    package: AcoustID.Chromaprint
+    platforms:
+    - platform: win-x64
+  desc_cn: 'TODO: 待人工补充中文描述'
+  desc_en: C library for generating audio fingerprints used by AcoustID
+  source_ids:
+    winget: AcoustID.Chromaprint
+    scoop: main/chromaprint
