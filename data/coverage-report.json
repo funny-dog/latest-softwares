@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-16T08:58:05+00:00",
+  "generated_at": "2026-12-17T06:55:03+00:00",
   "configured": 749,
   "published": 749,
-  "stale_packages": 26,
-  "verified_assets": 1618,
-  "unavailable_assets": 10,
+  "stale_packages": 27,
+  "verified_assets": 1614,
+  "unavailable_assets": 14,
   "required_total": 344,
-  "required_covered": 343,
-  "required_coverage": 0.997093023255814,
+  "required_covered": 342,
+  "required_coverage": 0.9941860465116279,
   "obsolete_ids": [],
   "problems": [
     {
@@ -16,6 +16,15 @@
       "required": true,
       "issues": [
         "unverified_or_unavailable:mac-universal",
+        "unverified_or_unavailable:win-x64"
+      ]
+    },
+    {
+      "id": "blender",
+      "required": true,
+      "issues": [
+        "unverified_or_unavailable:linux-x64",
+        "unverified_or_unavailable:mac-arm64",
         "unverified_or_unavailable:win-x64"
       ]
     },
@@ -76,6 +85,11 @@
       "id": "adobe-photoshop",
       "reason": "Adobe 官网对自动访问返回 HTTP 403（反爬），无法自动核验；条目保留，下载入口在前端按 unverified 置灰。",
       "review_by": "2027-04-01"
+    },
+    {
+      "id": "blender",
+      "reason": "blender.org 与 download.blender.org 均在 Cloudflare 之后，GitHub Actions 数据中心 IP 被反爬拦截（HTTP 403 cf-mitigated: challenge），无法在 CI 内自动核验；普通网络与本地访问正常。条目保留，版本与官方直链仍来自官方下载目录，CI 未核验时下载入口按 unverified 置灰。",
+      "review_by": "2027-06-01"
     }
   ],
   "strict_gate_errors": [],
