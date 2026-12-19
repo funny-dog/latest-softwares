@@ -17173,20 +17173,14 @@
         "content_type": "application/x-zip-compressed",
         "evidence": "trusted source, download response and platform filename checks",
         "fingerprint": "93857566bde43a13af277791ed810cf92bb97c80996d632160184faad38c1a9d",
-        "last_attempt_at": "2026-12-19T12:57:15+00:00",
+        "last_attempt_at": "2026-12-19T17:28:41+00:00",
         "last_attempt_status": "unverified",
         "last_attempt_reason": "network check failed: ConnectionError"
       },
-      "failures": 2,
-      "next_check_at": "2026-12-19T16:57:15+00:00",
+      "failures": 3,
+      "next_check_at": "2026-12-19T23:28:41+00:00",
       "last_success_at": "2026-12-18T22:39:20+00:00",
       "history": [
-        {
-          "at": "2026-12-16T21:31:56+00:00",
-          "url": "https://download.snipaste.com/archives/Snipaste-2.11.3-x64.zip",
-          "status": "unverified",
-          "reason": "network check failed: ConnectionError"
-        },
         {
           "at": "2026-12-16T21:31:56+00:00",
           "url": "https://www.snipaste.com",
@@ -17237,6 +17231,12 @@
         },
         {
           "at": "2026-12-19T12:57:15+00:00",
+          "url": "https://download.snipaste.com/archives/Snipaste-2.11.3-x64.zip",
+          "status": "unverified",
+          "reason": "network check failed: ConnectionError"
+        },
+        {
+          "at": "2026-12-19T17:28:41+00:00",
           "url": "https://download.snipaste.com/archives/Snipaste-2.11.3-x64.zip",
           "status": "unverified",
           "reason": "network check failed: ConnectionError"
@@ -17703,7 +17703,7 @@
       "fingerprint": "8c0cd3397d33e6c9c683e95dbec97309f9ab1c060fb13aa61a86b50ae876acfc",
       "verification": {
         "status": "restricted",
-        "checked_at": "2026-12-19T16:25:42+00:00",
+        "checked_at": "2026-12-19T17:28:41+00:00",
         "url": "https://helpx.adobe.com/cn/photoshop/desktop.html",
         "final_url": "https://helpx.adobe.com/cn/photoshop/desktop.html",
         "redirects": [
@@ -17713,23 +17713,11 @@
         "reason": "upstream requires access or rate limited",
         "fingerprint": "8c0cd3397d33e6c9c683e95dbec97309f9ab1c060fb13aa61a86b50ae876acfc"
       },
-      "failures": 340,
-      "next_check_at": "2026-12-19T22:25:42+00:00",
+      "failures": 342,
+      "next_check_at": "2026-12-19T23:28:41+00:00",
       "last_success_at": null,
       "history": [
         {
-          "at": "2026-12-18T13:39:27+00:00",
-          "url": "https://www.adobe.com/products/photoshop.html",
-          "status": "restricted",
-          "reason": "upstream requires access or rate limited"
-        },
-        {
-          "at": "2026-12-18T13:39:27+00:00",
-          "url": "https://helpx.adobe.com/cn/photoshop/desktop.html",
-          "status": "restricted",
-          "reason": "upstream requires access or rate limited"
-        },
-        {
           "at": "2026-12-18T22:39:20+00:00",
           "url": "https://www.adobe.com/products/photoshop.html",
           "status": "restricted",
@@ -17773,6 +17761,18 @@
         },
         {
           "at": "2026-12-19T16:25:42+00:00",
+          "url": "https://helpx.adobe.com/cn/photoshop/desktop.html",
+          "status": "restricted",
+          "reason": "upstream requires access or rate limited"
+        },
+        {
+          "at": "2026-12-19T17:28:41+00:00",
+          "url": "https://www.adobe.com/products/photoshop.html",
+          "status": "restricted",
+          "reason": "upstream requires access or rate limited"
+        },
+        {
+          "at": "2026-12-19T17:28:41+00:00",
           "url": "https://helpx.adobe.com/cn/photoshop/desktop.html",
           "status": "restricted",
           "reason": "upstream requires access or rate limited"
@@ -17785,7 +17785,7 @@
       "fingerprint": "6381c3bd7ac744036fab4c2fe732b295a03a8690d973f68005681c723cf1b7a5",
       "verification": {
         "status": "restricted",
-        "checked_at": "2026-12-19T16:25:42+00:00",
+        "checked_at": "2026-12-19T17:28:41+00:00",
         "url": "https://helpx.adobe.com/cn/photoshop/desktop.html",
         "final_url": "https://helpx.adobe.com/cn/photoshop/desktop.html",
         "redirects": [
@@ -17795,23 +17795,11 @@
         "reason": "upstream requires access or rate limited",
         "fingerprint": "6381c3bd7ac744036fab4c2fe732b295a03a8690d973f68005681c723cf1b7a5"
       },
-      "failures": 340,
-      "next_check_at": "2026-12-19T22:25:42+00:00",
+      "failures": 342,
+      "next_check_at": "2026-12-19T23:28:41+00:00",
       "last_success_at": null,
       "history": [
         {
-          "at": "2026-12-18T13:39:27+00:00",
-          "url": "https://www.adobe.com/products/photoshop.html",
-          "status": "restricted",
-          "reason": "upstream requires access or rate limited"
-        },
-        {
-          "at": "2026-12-18T13:39:27+00:00",
-          "url": "https://helpx.adobe.com/cn/photoshop/desktop.html",
-          "status": "restricted",
-          "reason": "upstream requires access or rate limited"
-        },
-        {
           "at": "2026-12-18T22:39:20+00:00",
           "url": "https://www.adobe.com/products/photoshop.html",
           "status": "restricted",
@@ -17855,6 +17843,18 @@
         },
         {
           "at": "2026-12-19T16:25:42+00:00",
+          "url": "https://helpx.adobe.com/cn/photoshop/desktop.html",
+          "status": "restricted",
+          "reason": "upstream requires access or rate limited"
+        },
+        {
+          "at": "2026-12-19T17:28:41+00:00",
+          "url": "https://www.adobe.com/products/photoshop.html",
+          "status": "restricted",
+          "reason": "upstream requires access or rate limited"
+        },
+        {
+          "at": "2026-12-19T17:28:41+00:00",
           "url": "https://helpx.adobe.com/cn/photoshop/desktop.html",
           "status": "restricted",
           "reason": "upstream requires access or rate limited"
@@ -25308,7 +25308,7 @@
       "fingerprint": "ad81577b3ba7912068a2495e883c7aad0212b572888d9d99e7e526d61ebf8986",
       "verification": {
         "status": "unverified",
-        "checked_at": "2026-12-19T16:25:42+00:00",
+        "checked_at": "2026-12-19T17:28:41+00:00",
         "url": "https://xinghuo.xfyun.cn/",
         "final_url": "https://xinghuo.xfyun.cn/",
         "redirects": [
@@ -25318,23 +25318,11 @@
         "reason": "download/access entry not found on page",
         "fingerprint": "ad81577b3ba7912068a2495e883c7aad0212b572888d9d99e7e526d61ebf8986"
       },
-      "failures": 342,
-      "next_check_at": "2026-12-20T08:25:42+00:00",
+      "failures": 344,
+      "next_check_at": "2026-12-20T09:28:41+00:00",
       "last_success_at": null,
       "history": [
         {
-          "at": "2026-12-18T13:39:27+00:00",
-          "url": "https://xinghuo.xfyun.cn/download",
-          "status": "unverified",
-          "reason": "download/access entry not found on page"
-        },
-        {
-          "at": "2026-12-18T13:39:27+00:00",
-          "url": "https://xinghuo.xfyun.cn/",
-          "status": "unverified",
-          "reason": "download/access entry not found on page"
-        },
-        {
           "at": "2026-12-18T22:39:20+00:00",
           "url": "https://xinghuo.xfyun.cn/download",
           "status": "unverified",
@@ -25378,6 +25366,18 @@
         },
         {
           "at": "2026-12-19T16:25:42+00:00",
+          "url": "https://xinghuo.xfyun.cn/",
+          "status": "unverified",
+          "reason": "download/access entry not found on page"
+        },
+        {
+          "at": "2026-12-19T17:28:41+00:00",
+          "url": "https://xinghuo.xfyun.cn/download",
+          "status": "unverified",
+          "reason": "download/access entry not found on page"
+        },
+        {
+          "at": "2026-12-19T17:28:41+00:00",
           "url": "https://xinghuo.xfyun.cn/",
           "status": "unverified",
           "reason": "download/access entry not found on page"
@@ -25390,7 +25390,7 @@
       "fingerprint": "640c1a6e2446bf83962d54fcfd2d8c170d7cc0108401566780e08322f12734fc",
       "verification": {
         "status": "unverified",
-        "checked_at": "2026-12-19T16:25:42+00:00",
+        "checked_at": "2026-12-19T17:28:41+00:00",
         "url": "https://xinghuo.xfyun.cn/",
         "final_url": "https://xinghuo.xfyun.cn/",
         "redirects": [
@@ -25400,23 +25400,11 @@
         "reason": "download/access entry not found on page",
         "fingerprint": "640c1a6e2446bf83962d54fcfd2d8c170d7cc0108401566780e08322f12734fc"
       },
-      "failures": 342,
-      "next_check_at": "2026-12-20T08:25:42+00:00",
+      "failures": 344,
+      "next_check_at": "2026-12-20T09:28:41+00:00",
       "last_success_at": null,
       "history": [
         {
-          "at": "2026-12-18T13:39:27+00:00",
-          "url": "https://xinghuo.xfyun.cn/download",
-          "status": "unverified",
-          "reason": "download/access entry not found on page"
-        },
-        {
-          "at": "2026-12-18T13:39:27+00:00",
-          "url": "https://xinghuo.xfyun.cn/",
-          "status": "unverified",
-          "reason": "download/access entry not found on page"
-        },
-        {
           "at": "2026-12-18T22:39:20+00:00",
           "url": "https://xinghuo.xfyun.cn/download",
           "status": "unverified",
@@ -25460,6 +25448,18 @@
         },
         {
           "at": "2026-12-19T16:25:42+00:00",
+          "url": "https://xinghuo.xfyun.cn/",
+          "status": "unverified",
+          "reason": "download/access entry not found on page"
+        },
+        {
+          "at": "2026-12-19T17:28:41+00:00",
+          "url": "https://xinghuo.xfyun.cn/download",
+          "status": "unverified",
+          "reason": "download/access entry not found on page"
+        },
+        {
+          "at": "2026-12-19T17:28:41+00:00",
           "url": "https://xinghuo.xfyun.cn/",
           "status": "unverified",
           "reason": "download/access entry not found on page"
@@ -25792,7 +25792,7 @@
       "fingerprint": "e0b20559c1b46aedb012dd3d086026284b50be2e96da45d5a167d8a8cff6281a",
       "verification": {
         "status": "unverified",
-        "checked_at": "2026-12-19T16:25:42+00:00",
+        "checked_at": "2026-12-19T17:28:41+00:00",
         "url": "https://www.iqiyi.com/",
         "final_url": "https://www.iqiyi.com/",
         "redirects": [
@@ -25802,23 +25802,11 @@
         "reason": "download/access entry not found on page",
         "fingerprint": "e0b20559c1b46aedb012dd3d086026284b50be2e96da45d5a167d8a8cff6281a"
       },
-      "failures": 88,
-      "next_check_at": "2026-12-20T08:25:42+00:00",
+      "failures": 90,
+      "next_check_at": "2026-12-20T09:28:41+00:00",
       "last_success_at": "2026-11-25T22:09:07+00:00",
       "history": [
         {
-          "at": "2026-12-18T13:39:27+00:00",
-          "url": "https://mesh.if.iqiyi.com/player/upgrade/file/14.9.5.10287/IQIYIsetup_winget.exe",
-          "status": "unverified",
-          "reason": "redirect host needs review"
-        },
-        {
-          "at": "2026-12-18T13:39:27+00:00",
-          "url": "https://www.iqiyi.com/",
-          "status": "unverified",
-          "reason": "download/access entry not found on page"
-        },
-        {
           "at": "2026-12-18T22:39:20+00:00",
           "url": "https://mesh.if.iqiyi.com/player/upgrade/file/14.9.5.10287/IQIYIsetup_winget.exe",
           "status": "unverified",
@@ -25862,6 +25850,18 @@
         },
         {
           "at": "2026-12-19T16:25:42+00:00",
+          "url": "https://www.iqiyi.com/",
+          "status": "unverified",
+          "reason": "download/access entry not found on page"
+        },
+        {
+          "at": "2026-12-19T17:28:41+00:00",
+          "url": "https://mesh.if.iqiyi.com/player/upgrade/file/14.9.5.10287/IQIYIsetup_winget.exe",
+          "status": "unverified",
+          "reason": "redirect host needs review"
+        },
+        {
+          "at": "2026-12-19T17:28:41+00:00",
           "url": "https://www.iqiyi.com/",
           "status": "unverified",
           "reason": "download/access entry not found on page"
@@ -27622,7 +27622,7 @@
       "fingerprint": "0e09fe3605642fd7d596568969d186b9f88d6ea2b49a0682a84600a87db26ab0",
       "verification": {
         "status": "transient",
-        "checked_at": "2026-12-19T16:25:42+00:00",
+        "checked_at": "2026-12-19T17:28:41+00:00",
         "url": "https://www.kuwo.cn/",
         "final_url": "https://www.kuwo.cn/",
         "redirects": [
@@ -27632,23 +27632,11 @@
         "reason": "HTTP 500",
         "fingerprint": "0e09fe3605642fd7d596568969d186b9f88d6ea2b49a0682a84600a87db26ab0"
       },
-      "failures": 342,
-      "next_check_at": "2026-12-20T08:25:42+00:00",
+      "failures": 344,
+      "next_check_at": "2026-12-20T09:28:41+00:00",
       "last_success_at": null,
       "history": [
         {
-          "at": "2026-12-18T13:39:27+00:00",
-          "url": "https://www.kuwo.cn/download",
-          "status": "transient",
-          "reason": "HTTP 500"
-        },
-        {
-          "at": "2026-12-18T13:39:27+00:00",
-          "url": "https://www.kuwo.cn/",
-          "status": "transient",
-          "reason": "HTTP 500"
-        },
-        {
           "at": "2026-12-18T22:39:20+00:00",
           "url": "https://www.kuwo.cn/download",
           "status": "transient",
@@ -27692,6 +27680,18 @@
         },
         {
           "at": "2026-12-19T16:25:42+00:00",
+          "url": "https://www.kuwo.cn/",
+          "status": "transient",
+          "reason": "HTTP 500"
+        },
+        {
+          "at": "2026-12-19T17:28:41+00:00",
+          "url": "https://www.kuwo.cn/download",
+          "status": "transient",
+          "reason": "HTTP 500"
+        },
+        {
+          "at": "2026-12-19T17:28:41+00:00",
           "url": "https://www.kuwo.cn/",
           "status": "transient",
           "reason": "HTTP 500"
@@ -142052,20 +142052,14 @@
         "content_type": "application/x-zip-compressed",
         "evidence": "trusted source, download response and platform filename checks",
         "fingerprint": "0a66a334c8e879a5cae21a68549d517d3d06b6b92180c76d871b7c79e40d7934",
-        "last_attempt_at": "2026-12-19T12:57:15+00:00",
+        "last_attempt_at": "2026-12-19T17:28:41+00:00",
         "last_attempt_status": "unverified",
         "last_attempt_reason": "network check failed: ConnectionError"
       },
-      "failures": 2,
-      "next_check_at": "2026-12-19T16:57:15+00:00",
+      "failures": 3,
+      "next_check_at": "2026-12-19T23:28:41+00:00",
       "last_success_at": "2026-12-18T22:39:20+00:00",
       "history": [
-        {
-          "at": "2026-12-16T21:31:56+00:00",
-          "url": "https://download.snipaste.com/archives/Snipaste-2.11.3-arm64.zip",
-          "status": "unverified",
-          "reason": "network check failed: ConnectionError"
-        },
         {
           "at": "2026-12-16T21:31:56+00:00",
           "url": "https://www.snipaste.com",
@@ -142116,6 +142110,12 @@
         },
         {
           "at": "2026-12-19T12:57:15+00:00",
+          "url": "https://download.snipaste.com/archives/Snipaste-2.11.3-arm64.zip",
+          "status": "unverified",
+          "reason": "network check failed: ConnectionError"
+        },
+        {
+          "at": "2026-12-19T17:28:41+00:00",
           "url": "https://download.snipaste.com/archives/Snipaste-2.11.3-arm64.zip",
           "status": "unverified",
           "reason": "network check failed: ConnectionError"
@@ -142156,20 +142156,14 @@
         "content_type": "application/octet-stream",
         "evidence": "trusted source, download response and platform filename checks",
         "fingerprint": "82d8e773434b9f17254dd18cfcd0e5760999b6c0815bc757c394574949e05daa",
-        "last_attempt_at": "2026-12-19T12:57:15+00:00",
+        "last_attempt_at": "2026-12-19T17:28:41+00:00",
         "last_attempt_status": "unverified",
         "last_attempt_reason": "network check failed: ConnectionError"
       },
-      "failures": 2,
-      "next_check_at": "2026-12-19T16:57:15+00:00",
+      "failures": 3,
+      "next_check_at": "2026-12-19T23:28:41+00:00",
       "last_success_at": "2026-12-18T22:39:20+00:00",
       "history": [
-        {
-          "at": "2026-12-16T21:31:56+00:00",
-          "url": "https://download.snipaste.com/archives/Snipaste-2.11.3.dmg",
-          "status": "unverified",
-          "reason": "network check failed: ConnectionError"
-        },
         {
           "at": "2026-12-16T21:31:56+00:00",
           "url": "https://www.snipaste.com",
@@ -142220,6 +142214,12 @@
         },
         {
           "at": "2026-12-19T12:57:15+00:00",
+          "url": "https://download.snipaste.com/archives/Snipaste-2.11.3.dmg",
+          "status": "unverified",
+          "reason": "network check failed: ConnectionError"
+        },
+        {
+          "at": "2026-12-19T17:28:41+00:00",
           "url": "https://download.snipaste.com/archives/Snipaste-2.11.3.dmg",
           "status": "unverified",
           "reason": "network check failed: ConnectionError"

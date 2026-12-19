@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-19T16:25:17+00:00",
+  "generated_at": "2026-12-19T17:28:20+00:00",
   "packages": [
     {
       "id": "windows11",
@@ -2926,7 +2926,7 @@
           "version": null,
           "verification": {
             "status": "unverified",
-            "checked_at": "2026-12-19T16:25:42+00:00",
+            "checked_at": "2026-12-19T17:28:41+00:00",
             "url": "https://xinghuo.xfyun.cn/download",
             "final_url": "https://xinghuo.xfyun.cn/download",
             "redirects": [
@@ -2948,7 +2948,7 @@
           "version": null,
           "verification": {
             "status": "unverified",
-            "checked_at": "2026-12-19T16:25:42+00:00",
+            "checked_at": "2026-12-19T17:28:41+00:00",
             "url": "https://xinghuo.xfyun.cn/download",
             "final_url": "https://xinghuo.xfyun.cn/download",
             "redirects": [
@@ -3328,10 +3328,10 @@
           "version": null,
           "verification": {
             "status": "unverified",
-            "checked_at": "2026-12-19T16:25:42+00:00",
+            "checked_at": "2026-12-19T17:28:41+00:00",
             "url": "https://mesh.if.iqiyi.com/player/upgrade/file/14.9.5.10287/IQIYIsetup_winget.exe",
             "reason": "redirect host needs review",
-            "final_url": "https://bscdnoversea.inter.71edge.com/cdn/pca/20260924/14.9.5.10287/channel/1790236023108/IQIYIsetup_winget.exe?dis_dz=OVERSEA-US&dis_st=36&qdv=3&uuid=04f67554-1a28f1fb81c-48e&&ip=4.246.117.84&ssl=1",
+            "final_url": "https://bscdnoversea.inter.71edge.com/cdn/pca/20260924/14.9.5.10287/channel/1790236023108/IQIYIsetup_winget.exe?dis_dz=OVERSEA-US&dis_st=36&qdv=3&uuid=84c41f8f-1a28f594d86-490&&ip=132.196.31.143&ssl=1",
             "redirects": [
               "https://mesh.if.iqiyi.com/player/upgrade/file/14.9.5.10287/IQIYIsetup_winget.exe",
               "https://cdndata.video.iqiyi.com/cdn/pca/20260924/14.9.5.10287/channel/1790236023108/IQIYIsetup_winget.exe"
@@ -4164,7 +4164,7 @@
           "version": null,
           "verification": {
             "status": "transient",
-            "checked_at": "2026-12-19T16:25:42+00:00",
+            "checked_at": "2026-12-19T17:28:41+00:00",
             "url": "https://www.kuwo.cn/download",
             "final_url": "https://www.kuwo.cn/",
             "redirects": [
@@ -56523,7 +56523,7 @@
             "content_type": "application/x-zip-compressed",
             "evidence": "trusted source, download response and platform filename checks",
             "fingerprint": "93857566bde43a13af277791ed810cf92bb97c80996d632160184faad38c1a9d",
-            "last_attempt_at": "2026-12-19T12:57:15+00:00",
+            "last_attempt_at": "2026-12-19T17:28:41+00:00",
             "last_attempt_status": "unverified",
             "last_attempt_reason": "network check failed: ConnectionError"
           }
@@ -56551,7 +56551,7 @@
             "content_type": "application/x-zip-compressed",
             "evidence": "trusted source, download response and platform filename checks",
             "fingerprint": "0a66a334c8e879a5cae21a68549d517d3d06b6b92180c76d871b7c79e40d7934",
-            "last_attempt_at": "2026-12-19T12:57:15+00:00",
+            "last_attempt_at": "2026-12-19T17:28:41+00:00",
             "last_attempt_status": "unverified",
             "last_attempt_reason": "network check failed: ConnectionError"
           }
@@ -56579,7 +56579,7 @@
             "content_type": "application/octet-stream",
             "evidence": "trusted source, download response and platform filename checks",
             "fingerprint": "82d8e773434b9f17254dd18cfcd0e5760999b6c0815bc757c394574949e05daa",
-            "last_attempt_at": "2026-12-19T12:57:15+00:00",
+            "last_attempt_at": "2026-12-19T17:28:41+00:00",
             "last_attempt_status": "unverified",
             "last_attempt_reason": "network check failed: ConnectionError"
           }
@@ -58095,7 +58095,7 @@
           "version": null,
           "verification": {
             "status": "restricted",
-            "checked_at": "2026-12-19T16:25:42+00:00",
+            "checked_at": "2026-12-19T17:28:41+00:00",
             "url": "https://www.adobe.com/products/photoshop.html",
             "final_url": "https://www.adobe.com/products/photoshop.html",
             "redirects": [
@@ -58117,7 +58117,7 @@
           "version": null,
           "verification": {
             "status": "restricted",
-            "checked_at": "2026-12-19T16:25:42+00:00",
+            "checked_at": "2026-12-19T17:28:41+00:00",
             "url": "https://www.adobe.com/products/photoshop.html",
             "final_url": "https://www.adobe.com/products/photoshop.html",
             "redirects": [
@@ -61136,9 +61136,9 @@
       }
     ]
   },
-  "release_id": "63e989bf0e95062a011d",
-  "checked_at": "2026-12-19T16:25:42+00:00",
-  "verified_at": "2026-12-19T16:25:42+00:00",
+  "release_id": "fca7f1000bfa3759c6c6",
+  "checked_at": "2026-12-19T17:28:41+00:00",
+  "verified_at": "2026-12-19T17:28:41+00:00",
   "quality": {
     "required_total": 344,
     "required_covered": 343,

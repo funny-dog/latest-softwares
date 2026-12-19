@@ -5,7 +5,7 @@
 > **Latest version metadata** automatically synced from official upstream sources daily by GitHub Actions.
 > This repository **does not host binary installers** — download buttons link directly to upstream official downloads.
 >
-> 📅 **Last updated**: `2026-12-19 16:25:17` (UTC) · 749 software items (2 using previous data, marked ⚠️)
+> 📅 **Last updated**: `2026-12-19 17:28:20` (UTC) · 749 software items (2 using previous data, marked ⚠️)
 
 ---
 
