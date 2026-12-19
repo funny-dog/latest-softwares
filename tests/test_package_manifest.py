@@ -162,6 +162,37 @@ def test_winget_refresh_uses_latest_natural_version_and_checks_identity(monkeypa
     assert calls[-1].endswith("/10.0")
 
 
+def test_winget_ignores_non_numeric_directories_like_msi(monkeypatch):
+    calls = []
+
+    def contents(repo, path):
+        calls.append(path)
+        if path.endswith("8.9.9"):
+            return [
+                {
+                    "name": "ByteDance.Feishu.installer.yaml",
+                    "download_url": "https://example.test/feishu.installer.yaml",
+                }
+            ]
+        return [
+            {"type": "dir", "name": name, "path": f"{path}/{name}"}
+            for name in ("8.6.13", "8.7.16", "8.8.7", "8.9.9", "MSI")
+        ]
+
+    class Response:
+        text = (
+            "PackageIdentifier: ByteDance.Feishu\nPackageVersion: 8.9.9\nInstallers: []"
+        )
+
+        def close(self):
+            pass
+
+    monkeypatch.setattr(package_manifest, "_contents", contents)
+    monkeypatch.setattr(package_manifest, "get", lambda *a, **kw: Response())
+    assert package_manifest._winget("ByteDance.Feishu")["PackageVersion"] == "8.9.9"
+    assert calls[-1].endswith("/8.9.9")
+
+
 @pytest.mark.parametrize(
     "provider,package",
     [("brew", "../bad"), ("scoop", "untrusted/sample"), ("winget", "bad/id")],

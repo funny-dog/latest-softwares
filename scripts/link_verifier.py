@@ -19,8 +19,8 @@ _GITHUB_HOSTS = {
 }
 _ARCH = {
     "arm64": r"(?:arm64|aarch64)",
-    "x64": r"(?:x86_64|amd64|(?<![a-z0-9])x64)",
-    "x86": r"(?:i[3-6]86|ia32|win32|(?<![a-z0-9])x86(?!_64))",
+    "x64": r"(?:x86[_-]64|amd64|(?<![a-z0-9])x64)",
+    "x86": r"(?:i[3-6]86|ia32|win32|(?<![a-z0-9])x86(?![_-]64))",
 }
 # 明确由"浏览器 UA/bot 防护"造成的拒绝；命中后换同步器 UA 再试一次。
 # 403 也在此列：SourceForge 的 downloads.* 对浏览器 UA 返回 403，对同步器
@@ -122,7 +122,7 @@ def _fetch_check(current: str, asset: dict, url: str):
         stream=True,
         allow_redirects=False,
         timeout=15,
-        retries=1,
+        retries=2,
         headers=browser_headers(range_headers),
     )
     if response.status_code in _UA_REJECTED_STATUSES:
@@ -132,7 +132,7 @@ def _fetch_check(current: str, asset: dict, url: str):
             stream=True,
             allow_redirects=False,
             timeout=15,
-            retries=1,
+            retries=2,
             headers=base_headers(range_headers),
         )
     return response
@@ -296,6 +296,7 @@ def verify_link(asset: dict, config: dict, *, now: datetime | None = None) -> di
                 ".zip": (b"PK",),
                 ".dmg": (),
                 ".gz": (b"\x1f\x8b",),
+                ".xz": (b"\xfd7zXZ\x00",),
                 ".7z": (b"7z\xbc\xaf\x27\x1c",),
                 ".msi": (b"\xd0\xcf\x11\xe0",),
                 ".deb": (b"!<arch>\n",),

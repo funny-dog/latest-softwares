@@ -85,6 +85,45 @@ def test_architecture_check_uses_decoded_extended_filename(monkeypatch):
         == "download architecture conflicts with configured platform"
     )
     assert link_verifier._platform_error("TencentDocs-x86_64.exe", "win-x64") is None
+    assert (
+        link_verifier._platform_error("LocalSend-1.19.1-windows-x86-64.exe", "win-x64")
+        is None
+    )
+    assert (
+        link_verifier._platform_error("LocalSend-1.19.1-windows-x86-64.exe", "win-x86")
+        == "download architecture conflicts with configured platform"
+    )
+
+
+def test_extended_direct_extensions_and_xz_magic(monkeypatch):
+    """tar.xz 和 .wsl 等常见直链后缀不应被误判成 HTML 落地页。"""
+    from scripts.link_utils import is_direct_link
+
+    assert is_direct_link(
+        "https://nodejs.org/dist/v26.15.1/node-v26.15.1-linux-x64.tar.xz"
+    )
+    assert is_direct_link(
+        "https://releases.ubuntu.com/26.10/ubuntu-26.10-wsl-amd64.wsl"
+    )
+
+    result = verify(
+        monkeypatch,
+        Response(
+            body=b"\xfd7zXZ\x00" + b"\x00" * 64,
+            headers={"Content-Type": "application/x-xz"},
+        ),
+        url="https://nodejs.org/dist/v26.15.1/node-v26.15.1-linux-x64.tar.xz",
+        platform="linux-x64",
+    )
+    assert result["status"] == "verified"
+
+    bad = verify(
+        monkeypatch,
+        Response(body=b"not an xz", headers={"Content-Type": "application/x-xz"}),
+        url="https://nodejs.org/dist/v26.15.1/node-v26.15.1-linux-x64.tar.xz",
+        platform="linux-x64",
+    )
+    assert bad["status"] == "failed"
 
 
 @pytest.mark.parametrize(

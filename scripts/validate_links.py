@@ -125,9 +125,13 @@ def validate_and_fix(
     force: bool = False,
     budget: int = 2000,
     gate: bool = False,
+    isolate_failures: bool = False,
+    max_unavailable_ratio: float = 0.25,
     allow_unverified_required: set[str] | None = None,
     exception_reason: str = "",
 ) -> int:
+    if not 0.0 <= max_unavailable_ratio <= 1.0:
+        raise ValueError("max_unavailable_ratio must be between 0 and 1")
     data = json.loads(DATA_FILE.read_text(encoding="utf-8"))
     entries = load_packages_config()["packages"]
     configs = {p["id"]: p for p in entries}
@@ -457,6 +461,28 @@ def validate_and_fix(
                 }
             )
     coverage["publication_exceptions"] = exceptions
+    isolated_issues: list[str] = []
+    if gate and isolate_failures and coverage["gate_errors"]:
+        problem_by_id = {p["id"]: p for p in coverage["problems"]}
+        total_assets = coverage["verified_assets"] + coverage["unavailable_assets"]
+        unavailable_ratio = (
+            coverage["unavailable_assets"] / total_assets if total_assets else 1.0
+        )
+        global_failure = (
+            not data["packages"]
+            or bool(coverage["obsolete_ids"])
+            or unavailable_ratio > max_unavailable_ratio
+        )
+        if not global_failure:
+            remaining_errors: list[str] = []
+            for pid in coverage["gate_errors"]:
+                issues = problem_by_id.get(pid, {}).get("issues", [])
+                if "missing_catalog" in issues or "missing_data" in issues:
+                    remaining_errors.append(pid)
+                else:
+                    isolated_issues.append(pid)
+            coverage["gate_errors"] = remaining_errors
+    coverage["isolated_required_issues"] = isolated_issues
     if not coverage["gate_errors"]:
         data["verified_at"] = data["checked_at"]
     else:
@@ -470,6 +496,7 @@ def validate_and_fix(
             "unavailable_assets",
             "stale_packages",
             "publication_exceptions",
+            "isolated_required_issues",
         )
     }
     failed = [p for p in data["packages"] if p.get("_stale")]
@@ -485,6 +512,7 @@ def validate_and_fix(
     }
     report["gate_errors"] = coverage["gate_errors"]
     report["strict_gate_errors"] = coverage["strict_gate_errors"]
+    report["isolated_required_issues"] = isolated_issues
     report["publication_exceptions"] = exceptions
     report["required_exemptions"] = coverage["required_exemptions"]
     report["coverage"] = data["quality"]
@@ -524,6 +552,17 @@ def main(argv: list[str] | None = None) -> int:
         help="Block publication on missing required software/entrypoints",
     )
     parser.add_argument(
+        "--isolate-failures",
+        action="store_true",
+        help="Isolate per-package failures instead of blocking the entire snapshot",
+    )
+    parser.add_argument(
+        "--max-unavailable-ratio",
+        type=float,
+        default=0.25,
+        help="Global outage safeguard ratio when --isolate-failures is enabled",
+    )
+    parser.add_argument(
         "--allow-unverified-required",
         default="",
         metavar="ID[,ID...]",
@@ -538,6 +577,8 @@ def main(argv: list[str] | None = None) -> int:
             force=args.force,
             budget=args.budget,
             gate=args.gate,
+            isolate_failures=args.isolate_failures,
+            max_unavailable_ratio=args.max_unavailable_ratio,
             allow_unverified_required={
                 p.strip()
                 for p in args.allow_unverified_required.split(",")

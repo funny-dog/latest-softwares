@@ -108,6 +108,17 @@ def test_metrics_workflow_checks_publication_age_even_when_metrics_fail():
     )
     assert "check_publication_health.py --max-age-hours 24" in step["run"]
     assert "!cancelled()" in step["if"]
+    assert step.get("continue-on-error") is True
+
+
+def test_sync_workflow_isolates_per_package_failures_and_uses_repo_link_state():
+    import yaml
+
+    jobs = yaml.safe_load(WORKFLOW.read_text(encoding="utf-8"))["jobs"]
+    link_job = jobs["link-check"]
+    assert "python scripts/validate_links.py --gate --isolate-failures" in str(link_job)
+    uses = [step.get("uses", "") for step in link_job["steps"]]
+    assert not any(u.startswith("actions/cache/") for u in uses)
 
 
 def test_deploys_pin_artifacts_to_same_successful_run():

@@ -3125,11 +3125,11 @@ packages:
     repo: FreeCAD/FreeCAD
     assets:
     - platform: win-x64
-      pattern: FreeCAD_{version}-Windows-x86_64-py*-installer.exe
+      pattern: FreeCAD_{version}-Windows-x86_64-installer.exe
     - platform: mac-arm64
-      pattern: FreeCAD_{version}-macOS-arm64-py*.dmg
+      pattern: FreeCAD_{version}-macOS15-arm64.dmg
     - platform: linux-x64
-      pattern: FreeCAD_{version}-Linux-x86_64-py*.AppImage
+      pattern: FreeCAD_{version}-Linux-x86_64.AppImage
   desc_cn: 开源参数化 3D CAD 建模工具，面向工程设计
   desc_en: Open-source parametric 3D CAD modeler for engineering design
 - id: darktable

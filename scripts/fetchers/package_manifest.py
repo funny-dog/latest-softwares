@@ -241,13 +241,17 @@ def _winget(package: str) -> dict:
     if not versions:
         raise FetchError("WinGet package has no version directories")
 
+    numeric_versions = [item for item in versions if re.match(r"^\d", item["name"])]
+    candidates = numeric_versions or versions
+
     def version_key(item: dict) -> tuple:
         return tuple(
             (1, int(v)) if v.isdigit() else (0, v.casefold())
             for v in re.split(r"(\d+)", item["name"])
+            if v
         )
 
-    latest = max(versions, key=version_key)
+    latest = max(candidates, key=version_key)
     files = _contents("microsoft/winget-pkgs", latest["path"])
     manifests = [
         item for item in files if item.get("name", "").endswith(".installer.yaml")

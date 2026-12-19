@@ -2,7 +2,15 @@ from __future__ import annotations
 
 import pytest
 
-from scripts.fetchers import blender, download_page, fedora, firefox, nodejs, ubuntu, virtualbox
+from scripts.fetchers import (
+    blender,
+    download_page,
+    fedora,
+    firefox,
+    nodejs,
+    ubuntu,
+    virtualbox,
+)
 
 
 def test_firefox_fetcher_uses_mozilla_product_details(monkeypatch):
@@ -326,9 +334,15 @@ def test_virtualbox_fetcher_reads_latest_txt_and_directory(monkeypatch):
         {
             "platforms": [
                 {"platform": "win-x64", "pattern": "VirtualBox-{version}-*-Win.exe"},
-                {"platform": "mac-arm64", "pattern": "VirtualBox-{version}-*-macOSArm64.dmg"},
+                {
+                    "platform": "mac-arm64",
+                    "pattern": "VirtualBox-{version}-*-macOSArm64.dmg",
+                },
                 {"platform": "mac-x64", "pattern": "VirtualBox-{version}-*-OSX.dmg"},
-                {"platform": "linux-x64", "pattern": "VirtualBox-{version}-*-Linux_amd64.run"},
+                {
+                    "platform": "linux-x64",
+                    "pattern": "VirtualBox-{version}-*-Linux_amd64.run",
+                },
             ],
         }
     )
@@ -368,10 +382,21 @@ def test_virtualbox_fetcher_rejects_missing_or_ambiguous_pattern(monkeypatch):
 
     with pytest.raises(virtualbox.FetchError):
         virtualbox.fetch(
-            {"platforms": [{"platform": "win-x64", "pattern": "VirtualBox-{version}-*-Win.exe"}]}
+            {
+                "platforms": [
+                    {"platform": "win-x64", "pattern": "VirtualBox-{version}-*-Win.exe"}
+                ]
+            }
         )
 
     with pytest.raises(virtualbox.FetchError):
         virtualbox.fetch(
-            {"platforms": [{"platform": "linux-x64", "pattern": "VirtualBox-{version}-*-Linux_amd64.run"}]}
+            {
+                "platforms": [
+                    {
+                        "platform": "linux-x64",
+                        "pattern": "VirtualBox-{version}-*-Linux_amd64.run",
+                    }
+                ]
+            }
         )

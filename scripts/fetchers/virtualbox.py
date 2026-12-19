@@ -45,7 +45,10 @@ def fetch(args: dict[str, Any]) -> FetchResult:
     release_url = urljoin(BASE_URL, f"{version}/")
     release_response = get(release_url, headers=browser_headers(), timeout=TIMEOUT)
     release_response.raise_for_status()
-    files = [match.group("filename") for match in FILE_HREF_RE.finditer(release_response.text)]
+    files = [
+        match.group("filename")
+        for match in FILE_HREF_RE.finditer(release_response.text)
+    ]
 
     assets: list[AssetInfo] = []
     for spec in platforms:
@@ -57,7 +60,9 @@ def fetch(args: dict[str, Any]) -> FetchResult:
                 f"匹配多个文件，需收紧规则: {sorted(matches)}"
             )
         if not matches:
-            raise FetchError(f"virtualbox@{version}: no release file matched {pattern!r}")
+            raise FetchError(
+                f"virtualbox@{version}: no release file matched {pattern!r}"
+            )
         filename = matches[0]
         assets.append(
             AssetInfo(

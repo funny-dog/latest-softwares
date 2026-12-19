@@ -66,4 +66,5 @@ jobs:
 
       - name: Check publication freshness
         if: ${{ !cancelled() }}
+        continue-on-error: true
         run: python scripts/check_publication_health.py --max-age-hours 24

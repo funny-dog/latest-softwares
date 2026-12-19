@@ -47,6 +47,14 @@ def render_summary(report: dict[str, Any]) -> str:
     )
     if report.get("gate_errors"):
         lines.extend(["", "Publication blocked: " + ", ".join(report["gate_errors"])])
+    if report.get("isolated_required_issues"):
+        lines.extend(
+            [
+                "",
+                "Isolated required issues (publication continued; affected downloads stay disabled): "
+                + ", ".join(report["isolated_required_issues"]),
+            ]
+        )
     if report.get("required_exemptions"):
         lines.extend(
             [
@@ -82,7 +90,17 @@ def render_summary(report: dict[str, Any]) -> str:
             "deferred",
         }
     ]
-    notable.sort(key=lambda row: row.get("id") not in report.get("gate_errors", []))
+    gate_set = set(report.get("gate_errors", []))
+    isolated_set = set(report.get("isolated_required_issues", []))
+    notable.sort(
+        key=lambda row: (
+            0
+            if row.get("id") in gate_set
+            else 1
+            if row.get("id") in isolated_set
+            else 2
+        )
+    )
     if notable:
         lines.extend(
             [

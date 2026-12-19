@@ -319,13 +319,6 @@ jobs:
           name: candidate-data
           path: data/
 
-      - name: Restore link check history
-        uses: actions/cache/restore@v6
-        with:
-          path: data/link-state.json
-          key: link-state-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: link-state-
-
       - name: Validate links and write health report
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -336,14 +329,7 @@ jobs:
           if [ -n "$ALLOW_UNVERIFIED_REQUIRED" ]; then
             ARGS+=(--allow-unverified-required "$ALLOW_UNVERIFIED_REQUIRED" --exception-reason "$EXCEPTION_REASON")
           fi
-          python scripts/validate_links.py --gate "${ARGS[@]}"
-
-      - name: Save link check history
-        if: ${{ always() && hashFiles('data/link-state.json') != '' }}
-        uses: actions/cache/save@v6
-        with:
-          path: data/link-state.json
-          key: link-state-${{ github.run_id }}-${{ github.run_attempt }}
+          python scripts/validate_links.py --gate --isolate-failures "${ARGS[@]}"
 
       - name: Write link health summary
         if: ${{ always() }}

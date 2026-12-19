@@ -924,3 +924,88 @@ def test_gate_rechecks_failed_required_assets_without_waiting_for_backoff(
     validate_links.validate_and_fix(gate=True)
     assert validate_links.validate_and_fix(gate=True) == 0
     assert len(calls) == calls_expected
+
+
+def test_isolate_failures_publishes_healthy_packages_and_keeps_broken_disabled(
+    tmp_path, monkeypatch
+):
+    path, _ = _setup_validation(tmp_path, monkeypatch)
+    monkeypatch.setattr(validate_links, "_refetch_package", lambda c: None)
+    monkeypatch.setattr(
+        validate_links,
+        "verify_link",
+        lambda *a, **kw: {
+            "status": "unverified",
+            "reason": "network check failed: ConnectionError",
+            "checked_at": datetime.now(timezone.utc).isoformat(),
+        },
+    )
+    assert (
+        validate_links.validate_and_fix(
+            gate=True, isolate_failures=True, max_unavailable_ratio=1.0
+        )
+        == 0
+    )
+    data = json.loads(path.read_text())
+    assert data.get("verified_at") == data["checked_at"]
+    assert not asset_available(data["packages"][0]["assets"][0])
+    assert data["quality"]["isolated_required_issues"] == ["example"]
+    report = json.loads((tmp_path / "coverage-report.json").read_text())
+    assert report["gate_errors"] == []
+    assert report["strict_gate_errors"] == ["example"]
+
+    summary = link_health_summary.render_summary(
+        {
+            "gate_errors": [],
+            "isolated_required_issues": ["example"],
+            "links": [
+                {
+                    "id": "other",
+                    "platform": "win-x64",
+                    "status": "failed",
+                    "reason": "HTTP 404",
+                },
+                {
+                    "id": "example",
+                    "platform": "win-x64",
+                    "status": "unverified",
+                    "reason": "ConnectionError",
+                },
+            ],
+        }
+    )
+    assert "Isolated required issues" in summary
+    assert summary.index("`example`") < summary.index("`other`")
+
+
+def test_isolate_failures_still_blocks_global_outage_or_missing_data(
+    tmp_path, monkeypatch
+):
+    path, _ = _setup_validation(tmp_path, monkeypatch)
+    monkeypatch.setattr(validate_links, "_refetch_package", lambda c: None)
+    monkeypatch.setattr(
+        validate_links,
+        "verify_link",
+        lambda *a, **kw: {
+            "status": "unverified",
+            "reason": "network check failed: ConnectionError",
+            "checked_at": datetime.now(timezone.utc).isoformat(),
+        },
+    )
+    assert (
+        validate_links.validate_and_fix(
+            gate=True, isolate_failures=True, max_unavailable_ratio=0.25
+        )
+        == 1
+    )
+    data = json.loads(path.read_text())
+    assert "verified_at" not in data
+
+    data["packages"] = []
+    path.write_text(json.dumps(data))
+    assert (
+        validate_links.validate_and_fix(
+            gate=True, isolate_failures=True, max_unavailable_ratio=1.0
+        )
+        == 1
+    )
