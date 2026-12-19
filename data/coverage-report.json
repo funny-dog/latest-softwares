@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-19T12:58:27+00:00",
+  "generated_at": "2026-12-19T16:26:14+00:00",
   "configured": 749,
   "published": 749,
-  "stale_packages": 26,
-  "verified_assets": 1618,
+  "stale_packages": 2,
+  "verified_assets": 1607,
   "unavailable_assets": 10,
   "required_total": 344,
   "required_covered": 343,
@@ -79,5 +79,6 @@
     }
   ],
   "strict_gate_errors": [],
-  "publication_exceptions": []
+  "publication_exceptions": [],
+  "isolated_required_issues": []
 }
