@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-19T21:54:20+00:00",
+  "generated_at": "2026-12-20T05:56:16+00:00",
   "configured": 749,
   "published": 749,
   "stale_packages": 2,
-  "verified_assets": 1606,
-  "unavailable_assets": 11,
+  "verified_assets": 1605,
+  "unavailable_assets": 12,
   "required_total": 344,
   "required_covered": 343,
   "required_coverage": 0.997093023255814,
@@ -28,6 +28,13 @@
     },
     {
       "id": "delta-force",
+      "required": false,
+      "issues": [
+        "unverified_or_unavailable:win-x64"
+      ]
+    },
+    {
+      "id": "desktuna",
       "required": false,
       "issues": [
         "unverified_or_unavailable:win-x64"
