@@ -2696,3 +2696,74 @@ packages:
   desc_en: Real-time in-memory micropatching security agent for Windows vulnerabilities
   source_ids:
     winget: ACROSSecurity.0patch
+- id: caddy
+  name: caddy
+  category: Network & Proxy
+  editions:
+  - cn
+  - intl
+  homepage: https://caddyserver.com
+  fetcher: package_manifest
+  args:
+    provider: scoop
+    package: main/caddy
+    platforms:
+    - platform: win-x64
+  desc_cn: 带自动 HTTPS 的 HTTP/2 Web 服务器
+  desc_en: HTTP/2 web server with automatic HTTPS
+  source_ids:
+    scoop: main/caddy
+- id: codegraph
+  name: codegraph
+  category: Utilities
+  editions:
+  - cn
+  - intl
+  homepage: https://colbymchenry.github.io/codegraph/
+  fetcher: package_manifest
+  args:
+    provider: scoop
+    package: main/codegraph
+    platforms:
+    - platform: win-x64
+  desc_cn: 预索引代码知识图谱，在代码发生变化时自动同步，适用于 Claude Code、Codex、Gemini、Cursor、OpenCode、AntiGravity、Kiro、CoPilot
+    和 Hermes Agent——更少的 token，更少的工具调用，100% 本地化
+  desc_en: Pre-indexed code knowledge graph, auto syncs on code changes, for Claude
+    Code, Codex, Gemini, Cursor, OpenCode, AntiGravity, Kiro, CoPilot, and Hermes
+    Agent — fewer tokens, fewer tool calls, 100% local
+  source_ids:
+    scoop: main/codegraph
+- id: act
+  name: act
+  category: Cloud & DevOps
+  editions:
+  - cn
+  - intl
+  homepage: https://nektosact.com
+  fetcher: package_manifest
+  args:
+    provider: scoop
+    package: main/act
+    platforms:
+    - platform: win-x64
+  desc_cn: 本地 GitHub Actions Runner。
+  desc_en: Local Github actions runner.
+  source_ids:
+    scoop: main/act
+- id: anythingllm
+  name: AnythingLLM
+  category: AI Tools
+  editions:
+  - cn
+  - intl
+  homepage: https://anythingllm.com/
+  fetcher: github_release
+  args:
+    repo: Mintplex-Labs/anything-llm
+    assets:
+    - platform: win-x64
+      pattern: AnythingLLMDesktop.exe
+  desc_cn: 私人桌面端 AI 聊天应用程序
+  desc_en: Private desktop AI chat application
+  source_ids:
+    brew: anythingllm
