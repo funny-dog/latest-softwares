@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-26T07:00:22+00:00",
+  "generated_at": "2026-12-26T14:03:48+00:00",
   "configured": 749,
   "published": 749,
-  "stale_packages": 3,
+  "stale_packages": 4,
   "verified_assets": 1606,
   "unavailable_assets": 11,
   "required_total": 344,
