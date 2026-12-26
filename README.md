@@ -5,7 +5,7 @@
 > 由 GitHub Actions 每日自动同步上游官方源的**最新版本元数据**。
 > 仓库**不托管二进制安装包**，下载按钮直接跳到上游官方下载链接。
 >
-> 📅 **最后更新**：`2026-12-25 19:12:35` (UTC)　· 共 749 项软件（其中 3 项使用上次数据，标 ⚠️）
+> 📅 **最后更新**：`2026-12-26 06:58:52` (UTC)　· 共 749 项软件（其中 3 项使用上次数据，标 ⚠️）
 
 ---
 
@@ -25,7 +25,7 @@
 
 | 软件 | 最新版本 | 发布日期 | 下载链接 | 来源 |
 |------|---------|---------|---------|------|
-| [**Windows 11**](https://www.microsoft.com/software-download/windows11) | `25H2` | — | [win-x64](https://software.download.prss.microsoft.com/dbazure/Win11_25H2_Chinese_Simplified_x64_v2.iso?t=6f835ce4-4fe3-4451-8992-7d97da527078&P1=1798312313&P2=602&P3=2&P4=kl6%2bFbDp3hcHRbFT%2fDmY%2fFmc7IcKekCfdTMT8Ngho4KoDSkh4%2fYGYMjqHLyfEykJiXKbCmq1wJM0cmUP%2byZ%2fpvP5sb1cE36DRKom7JnBJXRYx5c0019aaQQ8xxXN7VZI5sN0Aeb1aC0r7QkRrVMJGQVzu1Pu95E2YRlASfeTyZxtRB7qXhmR1hueYL4AqPq2w9Uy274fI1thPtTfTo96k1V0cZqDrTFhlOLTZkreNtXVZxGDJl11gSo7WGUZLrDvXqm7vfNdvWxmSZMjTl4RrZdLudxvc%2f0%2f5Ixdvttvswi2aus%2fGD2LLA4Rx4NxleaPURGEhiniemqm3maZM3x5qw%3d%3d) | Microsoft Software Download (via Fido) |
+| [**Windows 11**](https://www.microsoft.com/software-download/windows11) | `25H2` | — | [win-x64](https://software.download.prss.microsoft.com/dbazure/Win11_25H2_Chinese_Simplified_x64_v2.iso?t=ce78e111-7e35-4e72-b070-7c7029a2009e&P1=1798354687&P2=602&P3=2&P4=JQYHFAfHqMSGtK%2fm6oX0MVUVYRRNkDG%2b1ZNuPkQiLNkecLhTlmntO%2fYmDEPJyjHKubKCmXkvKn7Y3MJlSmme7qgR%2bQx%2fJ6RHx2WXeANytwVpEFQE264kTOO%2f514%2bndIEXbCsphEzNBdNt3TwPjnzEC%2busb%2bl4HgtVa9uDuTJT1OP6dKN9kXoiC9F8NJwnWh53%2bSq1N7AiNFuU3kRrVmVEI8M0asGZmwhg5JXGmyQp37KljHBueCzHdffJynM3cWqza%2fTAsFwwDk8v0dBKCsepTxmk45hZ7vY1QTQgnU2x2%2brflYdDuIv0FbNHWlgwelirc8kByOWXwHCA%2b1TiPkohg%3d%3d) | Microsoft Software Download (via Fido) |
 | [**Ubuntu**](https://ubuntu.com/download) | `26.10` | — | [desktop-amd64](https://releases.ubuntu.com/26.10/ubuntu-26.10-desktop-amd64.iso) · [server-amd64](https://releases.ubuntu.com/26.10/ubuntu-26.10-live-server-amd64.iso) · [wsl-amd64](https://ubuntu.com/download) | Ubuntu official releases index |
 | [**Fedora Workstation**](https://fedoraproject.org/workstation/download/) | `45` | — | [workstation-live-x86_64](https://fedoraproject.org/workstation/download/) | Fedora official release directory |
 
@@ -127,7 +127,7 @@
 | [**HTTP Toolkit**](https://httptoolkit.tech/) | `1.28.0` | — | [mac-arm64](https://github.com/httptoolkit/httptoolkit-desktop/releases/download/v1.28.0/HttpToolkit-1.28.0-arm64.dmg) · [win-x64](https://github.com/httptoolkit/httptoolkit-desktop/releases/download/v1.28.0/HttpToolkit-1.28.0.exe) | brew manifest: http-toolkit / winget manifest: HTTPToolKit.HTTPToolKit |
 | [**IntelliJ IDEA Ultimate**](https://www.jetbrains.com/idea/) | `2026.3.2-263.9005.84` | — | [win-x64](https://download.jetbrains.com/idea/idea-2026.3.2.win.zip) | scoop manifest: extras/idea |
 | [**Julia**](https://julialang.org/) | `1.13.5` | — | [win-x64](https://julialang-s3.julialang.org/bin/winnt/x64/1.13/julia-1.13.5-win64.zip) · [mac-arm64](https://julialang-s3.julialang.org/bin/mac/aarch64/1.13/julia-1.13.5-macaarch64.dmg) · [mac-x64](https://julialang-s3.julialang.org/bin/mac/x64/1.13/julia-1.13.5-mac64.dmg) | scoop manifest: main/julia / brew manifest: julia-app |
-| [**Kate**](https://kate-editor.org/) | `26.12,13186` | — | [mac-arm64](https://kate-editor.org/) · [win-x64](https://cdn.kde.org/ci-builds/utilities/kate/release-26.12/windows/kate-release_26.12-13228-windows-cl-msvc2026-x86_64.exe) | brew manifest: kate / winget manifest: KDE.Kate |
+| [**Kate**](https://kate-editor.org/) | `26.12,13186` | — | [mac-arm64](https://kate-editor.org/) · [win-x64](https://kate-editor.org/) | brew manifest: kate / winget manifest: KDE.Kate |
 | [**KDiff3**](https://apps.kde.org/kdiff3/) | `1.12.6` | — | [win-x64](https://apps.kde.org/kdiff3/) | scoop manifest: extras/kdiff3 |
 | [**kubectl**](https://kubernetes.io/docs/reference/kubectl/) | `1.38.0` | — | [win-x64](https://dl.k8s.io/release/v1.38.0/kubernetes-client-windows-amd64.tar.gz) | scoop manifest: main/kubectl |
 | [**Lens**](https://lenshq.io/) | `2026.12.180832` | — | [mac-arm64](https://api.k8slens.dev/binaries/Lens-2026.12.180832-latest-arm64.dmg) · [win-x64](https://downloads.k8slens.dev/ide/Lens%20Setup%202026.12.180832-latest.exe) | brew manifest: lens / winget manifest: Mirantis.Lens |
@@ -272,7 +272,7 @@
 | [**AppPorts**](https://github.com/wzh4869/AppPorts) | `2.7.1` | 2026-12-22 | [mac-universal](https://github.com/wzh4869/AppPorts/releases/download/2.7.1/AppPorts2.7.1.dmg) | GitHub Release: wzh4869/AppPorts |
 | [**TablePlus**](https://tableplus.com) | `27.6.0` | — | [win-x64](https://files.tableplus.com/windows/27.6.0/TablePlusSetup.exe) · [mac](https://files.tableplus.com/macos/868/TablePlus.dmg) | winget manifest: TablePlus.TablePlus / brew manifest: tableplus |
 | [**Dash**](https://kapeli.com/dash) | `8.2.0` | — | [mac](https://kapeli.com/downloads/v8/Dash.zip) | brew manifest: dash |
-| [**OrbStack**](https://orbstack.dev) | `2.3.1,25406` | — | [mac-arm64](https://cdn-updates.orbstack.dev/arm64/OrbStack_v2.3.1_25406_arm64.dmg) · [mac-x64](https://cdn-updates.orbstack.dev/amd64/OrbStack_v2.3.1_25406_amd64.dmg) | brew manifest: orbstack |
+| [**OrbStack**](https://orbstack.dev) | `2.3.1,25428` | — | [mac-arm64](https://cdn-updates.orbstack.dev/arm64/OrbStack_v2.3.1_25428_arm64.dmg) · [mac-x64](https://cdn-updates.orbstack.dev/amd64/OrbStack_v2.3.1_25428_amd64.dmg) | brew manifest: orbstack |
 | [**Termius**](https://termius.com) | `10.4.1` | — | [win-x64](https://autoupdate.termius.com/windows/Install%20Termius.exe) · [win-x86](https://autoupdate.termius.com/windows/Install%20Termius.exe) · [mac-arm64](https://autoupdate.termius.com/mac-arm64/Termius.dmg) | winget manifest: Termius.Termius / brew manifest: termius |
 | [**FinalShell**](https://www.hostbuf.com) | `2026-12-25` | — | [mac-universal](https://www.hostbuf.com) | Official download page; no public version API |
 | [**Navicat Premium Lite**](https://www.navicat.com/en/download/navicat-premium-lite) | `17.3.12` | — | [win-x64](https://download3.navicat.com/download/navicat17_premium_lite_en_x64.exe) · [mac](https://dn.navicat.com/download/navicat17_premium_lite_en.dmg) | winget manifest: PremiumSoft.NavicatPremiumLite / brew manifest: navicat-premium-lite |
@@ -577,7 +577,7 @@
 | [**QGIS**](https://www.qgis.org/) | `4.4.1` | — | [mac](https://www.qgis.org/) · [win-x64](https://qgis.org/downloads/QGIS-OSGeo4W-4.4.0-1.msi) | brew manifest: qgis / winget manifest: OSGeo.QGIS |
 | [**Rambox**](https://rambox.app) | `3.2.0` | — | [win-x64](https://github.com/ramboxapp/download/releases/download/v3.2.0/Rambox-3.2.0-win-x64.exe#/dl.7z) · [mac](https://github.com/ramboxapp/download/releases/download/v3.2.0/Rambox-3.2.0-mac.zip) | scoop manifest: extras/rambox / brew manifest: rambox |
 | [**Sage**](https://www.sagemath.org/) | `10.9,10.9.1` | — | [mac-arm64](https://github.com/3-manifolds/Sage_macOS/releases/download/v10.9.1/SageMath-10.9_arm64.dmg) | brew manifest: sage |
-| [**Scrivener**](https://www.literatureandlatte.com/scrivener/overview) | `3.5.2,17487,11` | — | [mac](https://scrivener.s3.amazonaws.com/mac_updates/Scrivener_11_17487.zip) · win-x64（暂不可用，待核验） | brew manifest: scrivener / winget manifest: LiteratureAndLatte.Scrivener |
+| [**Scrivener**](https://www.literatureandlatte.com/scrivener/overview) | `3.5.2,17487,11` | — | [mac](https://scrivener.s3.amazonaws.com/mac_updates/Scrivener_11_17487.zip) · [win-x64](https://www.literatureandlatte.com/downloads/win-legacy/Scrivener-3160-installer.exe) | brew manifest: scrivener / winget manifest: LiteratureAndLatte.Scrivener |
 | [**Seadrive**](https://www.seafile.com/en/home/) | `3.0.28` | — | [mac](https://sos-ch-dk-2.exo.io/seafile-downloads/seadrive-3.0.28.pkg) · [win-x64](https://sos-ch-dk-2.exo.io/seafile-downloads/seadrive-3.0.28-en.msi) | brew manifest: seadrive / winget manifest: Seafile.Seadrive |
 | [**Skim**](https://skim-app.sourceforge.io/) | `1.7.20` | — | [mac](https://skim-app.sourceforge.io/) | brew manifest: skim |
 | [**SoftMaker FreeOffice**](https://www.freeoffice.com/) | `2026,1509` | — | [mac](https://www.softmaker.net/down/softmaker-freeoffice-2026.pkg) | brew manifest: softmaker-freeoffice |
@@ -684,14 +684,14 @@
 | [**Skype**](https://www.skype.com/get-skype/) | `2026-12-25` | — | [win-x64](https://teams.live.com/free?source=skype) · [mac-universal](https://teams.live.com/free?source=skype) · [linux-x64](https://teams.live.com/free?source=skype) | Microsoft retired Skype downloads; official entry redirects to Teams Free |
 | [**Telegram Desktop**](https://github.com/telegramdesktop/tdesktop) | `7.5.4` | 2026-12-22 | [win-x64](https://github.com/telegramdesktop/tdesktop/releases/download/v7.5.4/td-setup-win-x64-7.5.4.exe) · [win-arm64](https://github.com/telegramdesktop/tdesktop/releases/download/v7.5.4/td-setup-win-arm-7.5.4.exe) · [win-x86](https://github.com/telegramdesktop/tdesktop/releases/download/v7.5.4/td-setup-win-x86-7.5.4.exe) · [mac-universal](https://github.com/telegramdesktop/tdesktop/releases/download/v7.5.4/td-setup-mac-7.5.4.dmg) · [linux-x64](https://github.com/telegramdesktop/tdesktop/releases/download/v7.5.4/td-setup-linux-x64-7.5.4.tar.xz) | GitHub Release: telegramdesktop/tdesktop |
 | [**WeChat**](https://weixin.qq.com) | `4.2.2.13` | — | [win-x64](https://dldir1v6.qq.com/weixin/Universal/Windows/WeChatWin_4.2.2.exe) · [mac-universal](https://dldir1.qq.com/weixin/Universal/Mac/xWeChatMac_universal_4.2.2.13_270861.dmg) | winget manifest: Tencent.WeChat.Universal / brew manifest: wechat |
-| [**QQ**](https://im.qq.com) | `2026-12-25` | — | [mac-universal](https://im.qq.com/macqq/index.shtml) | Official download page; no public version API |
+| [**QQ**](https://im.qq.com) | `2026-12-26` | — | [mac-universal](https://im.qq.com/macqq/index.shtml) | Official download page; no public version API |
 
 
 ### Gaming
 
 | 软件 | 最新版本 | 发布日期 | 下载链接 | 来源 |
 |------|---------|---------|---------|------|
-| [**WeGame**](https://www.wegame.com.cn/) | `2026-12-25` | — | [win-x64](https://www.wegame.com.cn/client/) | Official download page; no public version API |
+| [**WeGame**](https://www.wegame.com.cn/) | `2026-12-26` | — | [win-x64](https://www.wegame.com.cn/client/) | Official download page; no public version API |
 | [**网易 UU 加速器**](https://uu.163.com/) | `2026-12-25` | — | [win-x64](https://uu.163.com/download/) | Official download page; no public version API |
 | [**英雄联盟**](https://lol.qq.com/) | `2026-12-25` | — | [win-x64](https://lol.qq.com/download.shtml) | Official download page; no public version API |
 | [**地下城与勇士**](https://dnf.qq.com/) | `2026-12-25` | — | [win-x64](https://dnf.qq.com/web2015/down.shtml) | Official download page; no public version API |
