@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-29T07:55:34+00:00",
+  "generated_at": "2026-12-29T20:39:12+00:00",
   "configured": 749,
   "published": 749,
   "stale_packages": 5,
-  "verified_assets": 1606,
-  "unavailable_assets": 11,
+  "verified_assets": 1605,
+  "unavailable_assets": 12,
   "required_total": 344,
-  "required_covered": 342,
-  "required_coverage": 0.9941860465116279,
+  "required_covered": 341,
+  "required_coverage": 0.9912790697674418,
   "obsolete_ids": [],
   "problems": [
     {
@@ -55,6 +55,13 @@
       ]
     },
     {
+      "id": "qgis",
+      "required": true,
+      "issues": [
+        "unverified_or_unavailable:mac"
+      ]
+    },
+    {
       "id": "scribus",
       "required": false,
       "issues": [
@@ -86,10 +93,12 @@
     }
   ],
   "strict_gate_errors": [
-    "mitmproxy"
+    "mitmproxy",
+    "qgis"
   ],
   "publication_exceptions": [],
   "isolated_required_issues": [
-    "mitmproxy"
+    "mitmproxy",
+    "qgis"
   ]
 }
