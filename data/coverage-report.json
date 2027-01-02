@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
-  "generated_at": "2027-01-02T08:24:53+00:00",
+  "generated_at": "2027-01-02T18:53:27+00:00",
   "configured": 749,
   "published": 749,
   "stale_packages": 5,
-  "verified_assets": 1646,
-  "unavailable_assets": 15,
+  "verified_assets": 1649,
+  "unavailable_assets": 12,
   "required_total": 344,
-  "required_covered": 340,
-  "required_coverage": 0.9883720930232558,
+  "required_covered": 341,
+  "required_coverage": 0.9912790697674418,
   "obsolete_ids": [],
   "problems": [
     {
@@ -34,13 +34,6 @@
       ]
     },
     {
-      "id": "desktuna",
-      "required": false,
-      "issues": [
-        "unverified_or_unavailable:win-x64"
-      ]
-    },
-    {
       "id": "iqiyi",
       "required": false,
       "issues": [
@@ -59,13 +52,6 @@
       "required": true,
       "issues": [
         "unverified_or_unavailable:mac-x64"
-      ]
-    },
-    {
-      "id": "qgis",
-      "required": true,
-      "issues": [
-        "unverified_or_unavailable:mac"
       ]
     },
     {
@@ -108,13 +94,11 @@
   ],
   "strict_gate_errors": [
     "mitmproxy",
-    "qgis",
     "winscp"
   ],
   "publication_exceptions": [],
   "isolated_required_issues": [
     "mitmproxy",
-    "qgis",
     "winscp"
   ]
 }
