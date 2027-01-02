@@ -12,20 +12,22 @@
 
 - **域名白名单**：默认仅放行 `DEFAULT_ALLOWED_HOSTS`，可通过环境变量 `ALLOWED_HOSTS`（逗号分隔）追加可信官方域名。
 - **防 SSRF**：拒绝非 `http(s)` 协议、IPv4/IPv6 字面量、`localhost` / `.local`，且重定向链的**每一跳**均强制校验白名单。
-- **边缘缓存**：默认缓存 300 秒（可通过 `wrangler.jsonc` 中的 `CACHE_TTL_SECONDS` 或部署环境变量调整）。
+- **边缘缓存**：默认缓存 300 秒（可通过 `cloudflare.config.ts` 中的 `CACHE_TTL_SECONDS` 或部署环境变量调整）。
 
 ## 本地验证与部署
 
-目录内已提供最小化 [`wrangler.jsonc`](./wrangler.jsonc) 配置，与仓库现有 Cloudflare 部署方式（`cloudflare/wrangler-action@v4`，参见 `.github/workflows/deploy-cn-cloudflare.yml`）及 `cf` CLI 兼容：
+目录内使用 [`cloudflare.config.ts`](./cloudflare.config.ts) 与 Cloudflare 官方 `cf` CLI 管理构建和部署：
 
 ```bash
 # 本地验证脚本语法与单元测试
 node --check edge/cf-resolver/worker.js
 node --test edge/cf-resolver/worker.test.mjs
 
-# 本地部署（支持 cf CLI 或 wrangler）
+# 预检与正式部署
 cd edge/cf-resolver
+npm install
+cf deploy --dry-run
 cf deploy
-# 或在 GitHub Actions 中使用 cloudflare/wrangler-action@v4 执行：
-# wrangler deploy --config edge/cf-resolver/wrangler.jsonc
 ```
+
+线上默认地址：`https://latest-softwares-edge-resolver.yangzhi0528.workers.dev`

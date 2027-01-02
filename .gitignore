@@ -43,6 +43,8 @@ data/site_metrics.db
 
 # Node.js
 node_modules/
+.cloudflare/
+.wrangler/
 
 # 前端构建产物
 web/dist/
