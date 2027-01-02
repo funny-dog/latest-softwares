@@ -1,5 +1,5 @@
 ruff==0.17.8
 pytest==9.2.0
 mypy==2.5.0
-types-PyYAML==6.0.12.20261122
+types-PyYAML==6.0.12.20261229
 types-requests==2.33.0.20261030
