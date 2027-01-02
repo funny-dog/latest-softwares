@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2027-01-02T07:31:15+00:00",
+  "generated_at": "2027-01-02T08:24:53+00:00",
   "configured": 749,
   "published": 749,
   "stale_packages": 5,
-  "verified_assets": 1601,
-  "unavailable_assets": 16,
+  "verified_assets": 1646,
+  "unavailable_assets": 15,
   "required_total": 344,
   "required_covered": 340,
   "required_coverage": 0.9883720930232558,
@@ -20,15 +20,6 @@
       ]
     },
     {
-      "id": "blender",
-      "required": true,
-      "issues": [
-        "unverified_or_unavailable:linux-x64",
-        "unverified_or_unavailable:mac-arm64",
-        "unverified_or_unavailable:win-x64"
-      ]
-    },
-    {
       "id": "cajviewer",
       "required": false,
       "issues": [
@@ -37,6 +28,13 @@
     },
     {
       "id": "delta-force",
+      "required": false,
+      "issues": [
+        "unverified_or_unavailable:win-x64"
+      ]
+    },
+    {
+      "id": "desktuna",
       "required": false,
       "issues": [
         "unverified_or_unavailable:win-x64"
@@ -86,6 +84,13 @@
       ]
     },
     {
+      "id": "winscp",
+      "required": true,
+      "issues": [
+        "unverified_or_unavailable:win-x64"
+      ]
+    },
+    {
       "id": "yy",
       "required": false,
       "issues": [
@@ -99,20 +104,17 @@
       "id": "adobe-photoshop",
       "reason": "Adobe 官网对自动访问返回 HTTP 403（反爬），无法自动核验；条目保留，下载入口在前端按 unverified 置灰。",
       "review_by": "2027-04-01"
-    },
-    {
-      "id": "blender",
-      "reason": "blender.org 与 download.blender.org 均在 Cloudflare 之后，GitHub Actions 数据中心 IP 被反爬拦截（HTTP 403 cf-mitigated: challenge），无法在 CI 内自动核验；普通网络与本地访问正常。条目保留，版本与官方直链仍来自官方下载目录，CI 未核验时下载入口按 unverified 置灰。",
-      "review_by": "2027-06-01"
     }
   ],
   "strict_gate_errors": [
     "mitmproxy",
-    "qgis"
+    "qgis",
+    "winscp"
   ],
   "publication_exceptions": [],
   "isolated_required_issues": [
     "mitmproxy",
-    "qgis"
+    "qgis",
+    "winscp"
   ]
 }
