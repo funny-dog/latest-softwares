@@ -303,3 +303,186 @@ def test_set_max_connections_per_host_resets_limiters(monkeypatch):
     assert http._HOST_LIMITERS == {}
     limiter = http._get_host_limiter("https://github.com/a")
     assert limiter._initial_value == 16
+
+
+def test_get_json_supports_last_modified_and_opt_in_conditional_cache(
+    tmp_path, monkeypatch
+):
+    from scripts import net as http
+
+    cache_file = tmp_path / "http-cache-lm.json.gz"
+    _reset_conditional_cache(monkeypatch, http, cache_file)
+    url = "https://releases.hashicorp.com/terraform/index.json"
+    sent_headers: list[dict] = []
+
+    class _LMResponse(_JsonResponse):
+        def __init__(self, status_code, body="", last_modified=None):
+            super().__init__(status_code, body)
+            if last_modified:
+                self.headers["Last-Modified"] = last_modified
+
+    responses = iter(
+        [
+            _LMResponse(
+                200,
+                '{"version": "1.17.3"}',
+                last_modified="Wed, 02 Dec 2026 13:43:53 GMT",
+            ),
+            _LMResponse(304),
+        ]
+    )
+
+    def fake_request(method, req_url, headers=None, **kwargs):
+        sent_headers.append(dict(headers or {}))
+        return next(responses)
+
+    monkeypatch.setattr(http.requests, "request", fake_request)
+
+    assert http.get_json(url, conditional_cache=True) == {"version": "1.17.3"}
+    assert http.get_json(url, conditional_cache=True) == {"version": "1.17.3"}
+
+    assert "If-Modified-Since" not in sent_headers[0]
+    assert sent_headers[1]["If-Modified-Since"] == "Wed, 02 Dec 2026 13:43:53 GMT"
+    assert http._CONDITIONAL_CACHE is not None
+    assert http._CONDITIONAL_CACHE.hits == 1
+
+
+def test_get_json_extra_cache_hosts_env(tmp_path, monkeypatch):
+    from scripts import net as http
+
+    _reset_conditional_cache(monkeypatch, http, tmp_path / "extra.json.gz")
+    monkeypatch.setenv(http.HTTP_CACHE_HOSTS_ENV, "go.dev,api.releases.hashicorp.com")
+    sent_headers: list[dict] = []
+    responses = iter(
+        [
+            _JsonResponse(200, '[{"version": "go1.27.5"}]', etag='"go1"'),
+            _JsonResponse(304),
+        ]
+    )
+    monkeypatch.setattr(
+        http.requests,
+        "request",
+        lambda m, u, headers=None, **kw: (
+            sent_headers.append(dict(headers or {})),
+            next(responses),
+        )[1],
+    )
+
+    assert http.get_json("https://go.dev/dl/?mode=json") == [{"version": "go1.27.5"}]
+    assert http.get_json("https://go.dev/dl/?mode=json") == [{"version": "go1.27.5"}]
+    assert sent_headers[1]["If-None-Match"] == '"go1"'
+
+
+def test_curl_cffi_optional_impersonation_and_graceful_fallback(monkeypatch):
+    from scripts import net as http
+
+    curl_calls: list[dict] = []
+
+    class _FakeCurlResp:
+        status_code = 200
+        headers = {"Content-Type": "application/json"}
+        url = "https://protected.example.test/api"
+        text = '{"ok": true}'
+        content = b'{"ok": true}'
+
+        def json(self):
+            return {"ok": True}
+
+        def iter_content(self, chunk_size=1024):
+            yield b'{"ok": true}'
+
+        def close(self):
+            pass
+
+    class _FakeCurlModule:
+        @staticmethod
+        def request(method, url, **kwargs):
+            curl_calls.append({"method": method, "url": url, **kwargs})
+            return _FakeCurlResp()
+
+    monkeypatch.setattr(http, "_CURL_CFFI_MODULE", _FakeCurlModule)
+    assert http.curl_cffi_available() is True
+
+    resp = http.get("https://protected.example.test/api", impersonate="chrome124")
+    assert resp.status_code == 200
+    assert resp.json() == {"ok": True}
+    assert resp.raw.read(64, decode_content=True) == b'{"ok": true}'
+    assert curl_calls[0]["impersonate"] == "chrome124"
+    # 浏览器指纹模拟未显式传 headers 时，不能用同步器 UA 覆盖 curl_cffi 自带的真实浏览器头
+    assert "headers" not in curl_calls[0]
+
+    # 未安装 curl_cffi 时优雅回退到标准 requests
+    monkeypatch.setattr(http, "_CURL_CFFI_MODULE", None)
+    assert http.curl_cffi_available() is False
+    fallback_calls: list[str] = []
+    monkeypatch.setattr(
+        http.requests,
+        "request",
+        lambda m, u, **kw: (
+            fallback_calls.append(u),
+            _JsonResponse(200, '{"fallback": true}'),
+        )[1],
+    )
+    resp2 = http.get("https://protected.example.test/api", impersonate=True)
+    assert resp2.json() == {"fallback": True}
+    assert fallback_calls == ["https://protected.example.test/api"]
+
+
+def test_curl_raw_adapter_supports_multiple_incremental_reads():
+    from scripts import net as http
+
+    class _StreamResp:
+        def iter_content(self, chunk_size=65536):
+            yield b"hello "
+            yield b"world "
+            yield b"123456"
+
+    raw = http._CurlRawAdapter(_StreamResp())
+    assert raw.read(5) == b"hello"
+    assert raw.read(7) == b" world "
+    assert raw.read(100) == b"123456"
+    assert raw.read(10) == b""
+
+
+def test_get_json_conditional_cache_distinguishes_query_params(tmp_path, monkeypatch):
+    from scripts import net as http
+
+    _reset_conditional_cache(monkeypatch, http, tmp_path / "params.json.gz")
+    url = "https://data.services.jetbrains.com/products/releases"
+    seen_etags: list[str | None] = []
+
+    def fake_request(method, req_url, headers=None, params=None, **kwargs):
+        seen_etags.append((headers or {}).get("If-None-Match"))
+        code = (params or {}).get("code", "")
+        if code == "TBA":
+            return _JsonResponse(200, '{"code": "TBA"}', etag='"tba-1"')
+        return _JsonResponse(200, '{"code": "IIC"}', etag='"iic-1"')
+
+    monkeypatch.setattr(http.requests, "request", fake_request)
+
+    assert http.get_json(url, params={"code": "TBA"}, conditional_cache=True) == {
+        "code": "TBA"
+    }
+    assert http.get_json(url, params={"code": "IIC"}, conditional_cache=True) == {
+        "code": "IIC"
+    }
+    # 不同 params 不能命中同一个 ETag
+    assert seen_etags == [None, None]
+
+
+def test_thread_local_session_blocks_cookie_persistence():
+    from email.message import Message
+    from urllib.request import Request as UrllibRequest
+
+    from scripts import net as http
+
+    class _FakeInfoResp:
+        def info(self):
+            msg = Message()
+            msg["Set-Cookie"] = "sid=abc; Path=/; Secure"
+            return msg
+
+    session = http._get_thread_session()
+    req = UrllibRequest("https://example.test/download")
+    session.cookies.extract_cookies(_FakeInfoResp(), req)
+    assert len(session.cookies) == 0

@@ -66,6 +66,26 @@ def test_link_check_writes_step_summary():
     assert "python scripts/link_health_summary.py data/link-health.json" in link_job
 
 
+def test_link_check_runs_non_blocking_drift_diagnosis():
+    import yaml
+
+    jobs = yaml.safe_load(WORKFLOW.read_text(encoding="utf-8"))["jobs"]
+    link_steps = jobs["link-check"]["steps"]
+    diag_step = next(
+        s for s in link_steps if s.get("name") == "Diagnose rule drift and fallbacks"
+    )
+    assert diag_step.get("if") == "${{ always() }}"
+    assert diag_step.get("continue-on-error") is True
+    assert "scripts/diagnose_drift.py" in diag_step["run"]
+    assert "--json-out data/drift-report.json" in diag_step["run"]
+    assert "GITHUB_TOKEN" in (diag_step.get("env") or {})
+
+    upload_step = next(
+        s for s in link_steps if s.get("name") == "Upload link health artifact"
+    )
+    assert "data/drift-report.json" in upload_step["with"]["path"]
+
+
 def test_publication_uses_only_validated_data_and_both_editions():
     import yaml
 

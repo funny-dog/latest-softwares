@@ -225,25 +225,56 @@ def _copy_hashed_assets(manifest: dict[str, str]) -> None:
     index.write_text(html, encoding="utf-8")
 
 
+def _extract_source_ids(entry: dict) -> dict[str, str]:
+    """合并显式 source_ids 与 package_manifest / linux_store args 中声明的包管理器 ID。"""
+    result: dict[str, str] = {}
+    raw_ids = entry.get("source_ids")
+    if isinstance(raw_ids, dict):
+        for provider, ident in raw_ids.items():
+            if isinstance(provider, str) and isinstance(ident, str) and ident.strip():
+                result[provider] = ident.strip()
+
+    fetcher = entry.get("fetcher")
+    args = entry.get("args")
+    if fetcher in {"package_manifest", "linux_store"} and isinstance(args, dict):
+        specs = args.get("sources") if isinstance(args.get("sources"), list) else [args]
+        for spec in specs:
+            if not isinstance(spec, dict):
+                continue
+            provider = spec.get("provider")
+            pkg_id = spec.get("package")
+            if (
+                isinstance(provider, str)
+                and isinstance(pkg_id, str)
+                and provider.strip()
+                and pkg_id.strip()
+            ):
+                result.setdefault(provider.strip(), pkg_id.strip())
+    return result
+
+
 def _merge_desc_from_config(data: dict) -> None:
-    """从 packages 配置合并 desc_cn/desc_en 到 data 中。"""
+    """从 packages 配置合并 desc_cn / desc_en / source_ids 到 data 中。"""
     cfg = load_packages_config()
-    desc_map: dict[str, dict[str, str]] = {}
+    meta_map: dict[str, dict] = {}
     for entry in cfg.get("packages", []):
         eid = entry.get("id")
         if not eid:
             continue
-        desc: dict[str, str] = {}
+        meta: dict = {}
         if "desc_cn" in entry:
-            desc["desc_cn"] = entry["desc_cn"]
+            meta["desc_cn"] = entry["desc_cn"]
         if "desc_en" in entry:
-            desc["desc_en"] = entry["desc_en"]
-        if desc:
-            desc_map[eid] = desc
+            meta["desc_en"] = entry["desc_en"]
+        source_ids = _extract_source_ids(entry)
+        if source_ids:
+            meta["source_ids"] = source_ids
+        if meta:
+            meta_map[eid] = meta
     for pkg in data.get("packages", []):
-        pkg_desc = desc_map.get(pkg.get("id"))
-        if pkg_desc:
-            pkg.update(pkg_desc)
+        pkg_meta = meta_map.get(pkg.get("id"))
+        if pkg_meta:
+            pkg.update(pkg_meta)
 
 
 def inject_data(edition: str | None = None) -> int:

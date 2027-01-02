@@ -97,7 +97,8 @@ def test_coverage_reports_catalog_data_platform_and_verification_gaps():
 
 def test_exemption_unblocks_only_restricted_upstream():
     """长期例外只该放行"上游拒绝访问"，真实失效仍必须阻塞发布。"""
-    now = datetime.now(timezone.utc)
+    # 固定参考时间，避免随系统当前日期推移导致 review_by 断言失效
+    now = datetime(2026, 6, 1, tzinfo=timezone.utc)
     baseline = {
         "required": [
             {

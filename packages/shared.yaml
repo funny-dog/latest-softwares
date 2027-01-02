@@ -99,18 +99,22 @@ packages:
       channel: stable
       os_key: win64
       download_url: https://dl.google.com/chrome/install/standalonesetup64.exe
+      link_kind: direct
     - platform: mac-arm64
       channel: stable
       os_key: mac_arm64
       download_url: https://dl.google.com/chrome/mac/stable/GGRO/googlechrome.dmg
+      link_kind: direct
     - platform: mac-x64
       channel: stable
       os_key: mac
       download_url: https://dl.google.com/chrome/mac/stable/GGRO/googlechrome.dmg
+      link_kind: direct
     - platform: linux-x64
       channel: stable
       os_key: linux
       download_url: https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
+      link_kind: direct
   desc_cn: Google 出品的全球最流行的浏览器，速度快安全性好
   desc_en: World's most popular browser by Google, fast and secure
 - id: steam
@@ -125,8 +129,10 @@ packages:
     platforms:
     - platform: win-x64
       download_url: https://cdn.fastly.steamstatic.com/client/installer/SteamSetup.exe
+      link_kind: direct
     - platform: mac-universal
       download_url: https://cdn.fastly.steamstatic.com/client/installer/steam.dmg
+      link_kind: direct
   desc_cn: Valve 的游戏平台，全球最大的 PC 游戏分发平台
   desc_en: Gaming platform by Valve, the world's largest PC game distribution platform
 - id: localsend
@@ -229,12 +235,16 @@ packages:
     platforms:
     - platform: win-x64
       download_url: https://www.voidtools.com/Everything-{version}.x64-Setup.exe
+      link_kind: direct
     - platform: win-x86
       download_url: https://www.voidtools.com/Everything-{version}.x86-Setup.exe
+      link_kind: direct
     - platform: win-x64-portable
       download_url: https://www.voidtools.com/Everything-{version}.x64.zip
+      link_kind: direct
     - platform: win-x86-portable
       download_url: https://www.voidtools.com/Everything-{version}.x86.zip
+      link_kind: direct
   desc_cn: 极速文件名搜索工具，秒级定位任何文件
   desc_en: Ultra-fast file name search tool, locate any file in seconds
 - id: nvidia-app
@@ -363,7 +373,7 @@ packages:
     - platform: mac-universal
       pattern: Hiddify-MacOS-Installer.pkg
     - platform: linux-x64
-      pattern: Hiddify-Linux-x64-AppImage.AppImage
+      pattern: Hiddify-Linux-x64.AppImage
     - platform: linux-arm64
       pattern: Hiddify-Debian-arm64.deb
   desc_cn: 多协议代理客户端，支持 V2Ray、Clash 等主流协议
@@ -1104,7 +1114,7 @@ packages:
     repo: zed-industries/zed
     assets:
     - platform: mac-arm64
-      pattern: Zed-*-aarch64.dmg
+      pattern: Zed-aarch64.dmg
     - platform: linux-x64
       pattern: zed-linux-x86_64.tar.gz
     - platform: win-x64
@@ -1175,7 +1185,7 @@ packages:
     - platform: win-x64
       pattern: flameshot-*-win64.zip
     - platform: linux-x64
-      pattern: flameshot-*-debian-12-amd64.deb
+      pattern: Flameshot-*.x86_64.AppImage
     - platform: mac-arm64
       pattern: Flameshot-*-macos-arm64.dmg
     - platform: mac-x64
@@ -1248,7 +1258,7 @@ packages:
     - platform: mac-arm64
       pattern: Clash.Verge_*_aarch64.dmg
     - platform: linux-x64
-      pattern: clash-verge_*_amd64.deb
+      pattern: Clash.Verge_*_amd64.deb
     - platform: win-arm64
       pattern: Clash.Verge_{version}_arm64-setup.exe
     - platform: mac-x64
@@ -1794,10 +1804,13 @@ packages:
   desc_en: All-in-one server management tool with SSH/file transfer/system monitoring
   homepage: https://www.hostbuf.com
   fetcher: download_page
+  source_ids:
+    flathub: com.hostbuf.FinalShell
   args:
     platforms:
     - platform: mac-universal
       download_url: http://www.hostbuf.com/downloads/finalshell_install.pkg
+
 - id: navicat-premium-lite
   name: Navicat Premium Lite
   category: Developer Tools
@@ -1973,8 +1986,10 @@ packages:
       pattern: Godot_v*-stable_mono_win64.zip
     - platform: win-arm64
       pattern: Godot_v*-stable_mono_windows_arm64.zip
-    - platform: mac-universal
-      pattern: Godot_v*-stable_mono_macos.universal.zip
+    - platform: mac-arm64
+      pattern: Godot_v*-stable_mono_macos.arm64.zip
+    - platform: mac-x64
+      pattern: Godot_v*-stable_mono_macos.x86_64.zip
     - platform: linux-x64
       pattern: Godot_v*-stable_mono_linux_x86_64.zip
     - platform: linux-arm64
@@ -1994,6 +2009,8 @@ packages:
     - Microsoft 365
     - Office
   fetcher: download_page
+  source_ids:
+    winget: Microsoft.Office
   args:
     platforms:
     - platform: win-x64
@@ -2001,8 +2018,8 @@ packages:
     - platform: mac-universal
       download_url: https://support.microsoft.com/en-us/office/download-and-install-or-reinstall-microsoft-365-or-office-2019-on-a-pc-or-mac-4414eaaf-0478-48be-9c42-23adc4716658
   desc_cn: 微软办公套件，包含 Word、Excel、PowerPoint；下载需要账户及相应许可
-  desc_en: Microsoft office apps including Word, Excel and PowerPoint; account and
-    eligible license required
+  desc_en: Microsoft office apps including Word, Excel and PowerPoint; account and eligible license required
+
 - id: adobe-photoshop
   name: Adobe Photoshop
   category: Media Players
@@ -2036,6 +2053,9 @@ packages:
     - Acrobat
     - Reader
   fetcher: download_page
+  source_ids:
+    winget: Adobe.Acrobat.Reader.64-bit
+    brew: adobe-acrobat-reader
   args:
     platforms:
     - platform: win-x64
@@ -2044,6 +2064,7 @@ packages:
       download_url: https://get.adobe.com/reader/
   desc_cn: Adobe 官方 PDF 阅读器，提供免费下载入口
   desc_en: Official Adobe PDF reader with a free download entry
+
 - id: cherry-studio
   name: Cherry Studio
   category: AI Tools

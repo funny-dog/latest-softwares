@@ -11,6 +11,8 @@ from typing import Any
 
 import yaml
 
+_YAML_LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
+
 REPO_ROOT = Path(__file__).resolve().parents[1]
 PACKAGES_FILE = REPO_ROOT / "packages.yaml"
 PACKAGES_DIR = REPO_ROOT / "packages"
@@ -23,7 +25,7 @@ def _load_packages_dir(packages_dir: Path) -> dict[str, Any]:
         if yaml_file.name.startswith("_"):
             continue
         with open(yaml_file, "r", encoding="utf-8") as f:
-            data = yaml.safe_load(f)
+            data = yaml.load(f, Loader=_YAML_LOADER)
         all_packages.extend(data.get("packages", []))
     return {"packages": all_packages}
 
@@ -33,7 +35,8 @@ def load_packages_config() -> dict[str, Any]:
     if PACKAGES_DIR.is_dir():
         return _load_packages_dir(PACKAGES_DIR)
     else:
-        result: dict[str, Any] = yaml.safe_load(
-            PACKAGES_FILE.read_text(encoding="utf-8")
+        result: dict[str, Any] = yaml.load(
+            PACKAGES_FILE.read_text(encoding="utf-8"),
+            Loader=_YAML_LOADER,
         )
         return result

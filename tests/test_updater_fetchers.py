@@ -396,3 +396,106 @@ def test_json_feed_extracts_version_url_sha256_and_custom_keys(monkeypatch):
     )
     assert cursor_res.version == "3.32.4"
     assert cursor_res.assets[0].url == "https://dl.example.test/Cursor-3.32.4.AppImage"
+
+
+def test_tauri_feed_and_nested_json_keys(monkeypatch):
+    tauri_payload = (
+        '{"version":"v2.1.0","pub_date":"2026-12-01T10:00:00Z",'
+        '"platforms":{'
+        '"windows-x86_64":{"url":"https://dl.example.test/App_2.1.0_x64-setup.exe"},'
+        '"darwin-aarch64":{"url":"https://dl.example.test/App_2.1.0_aarch64.dmg"}'
+        "}}"
+    )
+    monkeypatch.setattr(
+        updater_feed, "get", lambda *a, **kw: _TextResponse(tauri_payload)
+    )
+    res = updater_feed.fetch(
+        {
+            "format": "tauri",
+            "platforms": [
+                {
+                    "platform": "win-x64",
+                    "feed_url": "https://dl.example.test/latest.json",
+                    "target": "windows-x86_64",
+                },
+                {
+                    "platform": "mac-arm64",
+                    "feed_url": "https://dl.example.test/latest.json",
+                    "target": "darwin-aarch64",
+                },
+            ],
+        }
+    )
+    assert res.version == "2.1.0"
+    assert res.released_at == "2026-12-01T10:00:00Z"
+    assert [a.platform for a in res.assets] == ["win-x64", "mac-arm64"]
+    assert res.assets[0].url.endswith("App_2.1.0_x64-setup.exe")
+
+    with pytest.raises(FetchError, match="missing target"):
+        updater_feed.fetch(
+            {
+                "format": "tauri",
+                "platforms": [
+                    {
+                        "platform": "linux-x64",
+                        "feed_url": "https://dl.example.test/latest.json",
+                        "target": "linux-x86_64",
+                    }
+                ],
+            }
+        )
+
+    # 非标量嵌套 JSON 字段不能被字符串化为版本号
+    monkeypatch.setattr(
+        updater_feed,
+        "get",
+        lambda *a, **kw: _TextResponse(
+            '{"version":{"major":1},"url":"https://dl.example.test/app.exe"}'
+        ),
+    )
+    with pytest.raises(FetchError, match="missing version"):
+        updater_feed.fetch(
+            {
+                "format": "json",
+                "platforms": [
+                    {
+                        "platform": "win-x64",
+                        "feed_url": "https://dl.example.test/update.json",
+                    }
+                ],
+            }
+        )
+
+
+def test_sparkle_encodes_spaces_and_parses_iso_pubdate(monkeypatch):
+    xml = """<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
+  <channel>
+    <item>
+      <pubDate>2026-11-09T09:43:48Z</pubDate>
+      <enclosure url="https://dl.example.test/win/Docker Desktop Installer.exe"
+                 sparkle:shortVersionString="4.99.0" length="123456" />
+    </item>
+  </channel>
+</rss>
+"""
+    monkeypatch.setattr(updater_feed, "get", lambda *a, **kw: _TextResponse(xml))
+    res = updater_feed.fetch(
+        {
+            "format": "sparkle",
+            "platforms": [
+                {
+                    "platform": "win-x64",
+                    "feed_url": "https://dl.example.test/win/appcast.xml",
+                }
+            ],
+        }
+    )
+    assert res.version == "4.99.0"
+    assert res.released_at == "2026-11-09T09:43:48+00:00"
+    assert (
+        res.assets[0].url
+        == "https://dl.example.test/win/Docker%20Desktop%20Installer.exe"
+    )
+    assert res.assets[0].filename == "Docker Desktop Installer.exe"
+    assert res.assets[0].size == 123456

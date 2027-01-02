@@ -36,6 +36,7 @@ def test_resolves_url_template_with_parsed_version(monkeypatch):
     result = everything.fetch(args)
 
     assert result.version == "1.4.1.1033"
+    assert all(a.link_kind == "direct" for a in result.assets)
     urls = {a.platform: a.url for a in result.assets}
     assert urls["win-x64"] == "https://x/Everything-1.4.1.1033.x64-Setup.exe"
     assert urls["win-x86"] == "https://x/Everything-1.4.1.1033.x86-Setup.exe"

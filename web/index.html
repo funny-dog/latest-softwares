@@ -6,9 +6,9 @@
   <meta name="color-scheme" content="light dark">
   <title>Latest Softwares</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E📦%3C/text%3E%3C/svg%3E">
+  <script src="vendor/tailwindcss.js"></script>
   <script>
-    window.tailwind = window.tailwind || {};
-    window.tailwind.config = {
+    tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
@@ -20,7 +20,6 @@
       },
     };
   </script>
-  <script src="vendor/tailwindcss.js"></script>
   <link rel="stylesheet" href="styles.css">
   <script>window.__PKG_DATA__ = /*__DATA__*/ {"schema_version": 2, "packages": [], "stats": {}} /*__DATA__*/;</script>
 </head>
@@ -111,6 +110,18 @@
             x-text="plat.label"
           ></button>
         </template>
+        <button
+          x-cloak
+          x-show="detectedOs && platforms.some(p => p.key === detectedOs)"
+          @click="activePlatform = (activePlatform === detectedOs ? 'all' : detectedOs)"
+          :class="activePlatform === detectedOs
+            ? 'bg-violet-600 text-white dark:bg-violet-500'
+            : 'bg-violet-50 text-violet-700 hover:bg-violet-100 dark:bg-violet-950/40 dark:text-violet-300 dark:hover:bg-violet-900/40'"
+          class="inline-flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-full transition font-medium"
+        >
+          <span class="w-1.5 h-1.5 rounded-full bg-current opacity-80"></span>
+          <span x-text="msg('detected_device', { label: detectedDeviceLabel() })"></span>
+        </button>
       </div>
     </div>
 
@@ -208,16 +219,38 @@
                 :tabindex="assetAvailable(asset) ? 0 : -1"
                 @click="if (assetAvailable(asset)) noteDownloadClick(); else $event.preventDefault()"
                 target="_blank" rel="noopener"
-                :class="badgeClass(asset.platform, asset.url, asset.link_kind)"
+                :class="badgeClass(asset.platform, asset.url, asset.link_kind, isRecommendedAsset(pkg, asset))"
                 class="inline-flex items-center gap-1 text-xs px-2.5 py-1 rounded-md font-medium transition"
-                :title="assetTitle(asset)"
+                :title="(isRecommendedAsset(pkg, asset) ? t('recommended_badge') + ' · ' : '') + assetTitle(asset)"
               >
+                <span x-show="isRecommendedAsset(pkg, asset)" class="w-1.5 h-1.5 rounded-full bg-violet-500 dark:bg-violet-400 shrink-0" aria-hidden="true"></span>
                 <span x-text="asset.platform + (assetAvailable(asset) ? '' : (edition === 'intl' ? ' · Unavailable' : ' · 待核验'))"></span>
                 <!-- Direct download icon -->
                 <svg x-show="isDirectLink(asset.url, asset.link_kind)" class="w-3 h-3 opacity-60" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M12 4v12m0 0l-4-4m4 4l4-4M4 20h16"/></svg>
                 <!-- External-page icon -->
                 <svg x-show="!isDirectLink(asset.url, asset.link_kind)" class="w-3 h-3 opacity-60" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"/></svg>
               </a>
+            </template>
+          </div>
+
+          <!-- One-click package manager CLI install commands -->
+          <div
+            x-show="installCommands(pkg).length > 0"
+            class="mt-2.5 flex flex-wrap gap-1.5"
+          >
+            <template x-for="item in installCommands(pkg)" :key="item.provider">
+              <button
+                type="button"
+                @click="copyInstallCommand(pkg, item)"
+                :title="msg('copy_cli_title', { cmd: item.cmd })"
+                :class="isCopied(pkg, item.provider)
+                  ? 'border-emerald-300 bg-emerald-50 text-emerald-700 dark:border-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300'
+                  : 'border-zinc-200 bg-zinc-50 text-zinc-600 hover:border-zinc-300 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-950/50 dark:text-zinc-400 dark:hover:border-zinc-700 dark:hover:text-zinc-200'"
+                class="inline-flex items-center gap-1 text-[11px] font-mono px-2 py-0.5 rounded border transition max-w-full"
+              >
+                <span class="opacity-60 select-none">$</span>
+                <span x-text="isCopied(pkg, item.provider) ? ('✓ ' + t('copied_cli')) : item.label"></span>
+              </button>
             </template>
           </div>
 

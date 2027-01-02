@@ -382,3 +382,57 @@ def test_validate_updater_feed_and_redirect_probe():
     errors = validate_config.validate_config(bad_probe)
     assert any("version_regex 不是有效正则" in e for e in errors)
     assert any("max_hops 必须是 1-10 的整数" in e for e in errors)
+
+
+def test_validate_json_api_and_tauri_updater():
+    cfg = {
+        "packages": [
+            {
+                "id": "demo-json",
+                "name": "Demo JSON",
+                "category": "Developer Tools",
+                "fetcher": "json_api",
+                "args": {
+                    "url": "https://api.example.test/releases.json",
+                    "items_path": ".",
+                    "item_filter": {"name": {"regex": r"^Demo \d+\.\d+$"}},
+                    "item_select": "max_version",
+                    "version_path": "name",
+                    "platforms": [
+                        {
+                            "platform": "win-x64",
+                            "url_template": "https://dl.example.test/demo-{version}.exe",
+                        }
+                    ],
+                },
+            },
+            {
+                "id": "demo-tauri",
+                "name": "Demo Tauri",
+                "category": "Utilities",
+                "fetcher": "updater_feed",
+                "args": {
+                    "format": "tauri",
+                    "platforms": [
+                        {
+                            "platform": "win-x64",
+                            "feed_url": "https://dl.example.test/latest.json",
+                            "target": "windows-x86_64",
+                        }
+                    ],
+                },
+            },
+        ]
+    }
+    assert validate_config.validate_config(cfg) == []
+
+    bad = copy.deepcopy(cfg)
+    bad["packages"][0]["args"]["item_select"] = "random"
+    bad["packages"][0]["args"]["item_filter"]["name"] = {"regx": "^Demo"}
+    bad["packages"][0]["args"]["platforms"][0].pop("url_template")
+    bad["packages"][1]["args"]["platforms"][0].pop("target")
+    errors = validate_config.validate_config(bad)
+    assert any("item_select" in e for e in errors)
+    assert any("不支持的过滤操作符" in e for e in errors)
+    assert any("url_path / files_path / url_template" in e for e in errors)
+    assert any("缺少或为空字段 target" in e for e in errors)

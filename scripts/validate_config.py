@@ -239,7 +239,8 @@ def _validate_redirect_platforms(errors: list[str], label: str, args: dict) -> N
 
 _MANIFEST_PROVIDERS = frozenset({"winget", "brew", "scoop", "flathub", "snapcraft"})
 _LINUX_STORE_PROVIDERS = frozenset({"flathub", "snapcraft"})
-_UPDATER_FORMATS = frozenset({"electron", "sparkle", "json"})
+_UPDATER_FORMATS = frozenset({"electron", "sparkle", "json", "tauri"})
+_JSON_API_SELECTORS = frozenset({"first", "last", "max_version"})
 
 
 def _validate_package_manifest_source(
@@ -334,7 +335,10 @@ def _validate_regex_field(errors: list[str], label: str, data: dict, key: str) -
 def _validate_updater_feed(errors: list[str], label: str, args: dict) -> None:
     default_format = args.get("format")
     if default_format is not None and default_format not in _UPDATER_FORMATS:
-        errors.append(f"{label}: format 必须是 electron / sparkle / json")
+        errors.append(f"{label}: format 必须是 electron / sparkle / json / tauri")
+    for top_key in ("url_key", "version_key"):
+        if top_key in args and not _is_nonempty_string(args[top_key]):
+            errors.append(f"{label}: {top_key} 必须是非空字符串")
     platforms = _validate_list(errors, label, args, "platforms")
     _validate_unique_platforms(errors, label, platforms)
     for platform in platforms:
@@ -344,9 +348,11 @@ def _validate_updater_feed(errors: list[str], label: str, args: dict) -> None:
         fmt = platform.get("format", default_format)
         if fmt not in _UPDATER_FORMATS:
             errors.append(
-                f"{label}: updater_feed format 必须是 electron / sparkle / json"
+                f"{label}: updater_feed format 必须是 electron / sparkle / json / tauri"
             )
-        for opt_key in ("pattern", "os", "url_key", "version_key"):
+        if fmt == "tauri":
+            _require_string(errors, label, platform, "target")
+        for opt_key in ("pattern", "os", "url_key", "version_key", "target"):
             if opt_key in platform and not _is_nonempty_string(platform[opt_key]):
                 errors.append(f"{label}: {opt_key} 必须是非空字符串")
 
@@ -383,6 +389,77 @@ def _validate_redirect_probe(errors: list[str], label: str, args: dict) -> None:
         _validate_probe_options(errors, label, platform)
 
 
+_JSON_API_FILTER_OPS = frozenset({"exists", "regex", "glob", "in"})
+
+
+def _validate_json_api_filter(
+    errors: list[str], label: str, data: dict, key: str
+) -> None:
+    value = data.get(key)
+    if value is None:
+        return
+    if not isinstance(value, dict):
+        errors.append(f"{label}: {key} 必须是对象")
+        return
+    for field_name, rule in value.items():
+        if isinstance(rule, dict):
+            if not rule:
+                errors.append(f"{label}: {key}.{field_name} 过滤规则不能为空对象")
+                continue
+            unknown = sorted(set(rule) - _JSON_API_FILTER_OPS)
+            if unknown:
+                errors.append(
+                    f"{label}: {key}.{field_name} 包含不支持的过滤操作符: {', '.join(unknown)}"
+                )
+            if "exists" in rule and not isinstance(rule["exists"], bool):
+                errors.append(f"{label}: {key}.{field_name}.exists 必须是布尔值")
+            if "in" in rule and not isinstance(rule["in"], list):
+                errors.append(f"{label}: {key}.{field_name}.in 必须是列表")
+            if "regex" in rule:
+                try:
+                    re.compile(str(rule["regex"]))
+                except re.error as exc:
+                    errors.append(
+                        f"{label}: {key}.{field_name}.regex 不是有效正则: {exc}"
+                    )
+
+
+def _validate_json_api(errors: list[str], label: str, args: dict) -> None:
+    default_url = args.get("url")
+    if default_url is not None and not _is_valid_url(default_url):
+        errors.append(f"{label}: url 不是有效 URL")
+    default_select = args.get("item_select")
+    if default_select is not None and default_select not in _JSON_API_SELECTORS:
+        errors.append(f"{label}: item_select 必须是 first / last / max_version")
+    _validate_regex_field(errors, label, args, "version_regex")
+    _validate_json_api_filter(errors, label, args, "item_filter")
+
+    platforms = _validate_list(errors, label, args, "platforms")
+    _validate_unique_platforms(errors, label, platforms)
+    for platform in platforms:
+        _require_string(errors, label, platform, "platform")
+        plat_url = platform.get("url") or default_url
+        if not _is_valid_url(plat_url):
+            errors.append(f"{label}: json_api platform 缺少有效 url")
+        ver_path = platform.get("version_path") or args.get("version_path")
+        if not _is_nonempty_string(ver_path):
+            errors.append(f"{label}: json_api 缺少 version_path")
+        plat_select = platform.get("item_select")
+        if plat_select is not None and plat_select not in _JSON_API_SELECTORS:
+            errors.append(f"{label}: item_select 必须是 first / last / max_version")
+        _validate_regex_field(errors, label, platform, "version_regex")
+        _validate_json_api_filter(errors, label, platform, "item_filter")
+        _validate_json_api_filter(errors, label, platform, "match")
+        _validate_link_kind(errors, label, platform)
+        if not any(
+            _is_nonempty_string(platform.get(k))
+            for k in ("url_path", "files_path", "url_template")
+        ):
+            errors.append(
+                f"{label}: json_api platform 必须指定 url_path / files_path / url_template 之一"
+            )
+
+
 def _validate_fetcher_args(
     errors: list[str],
     label: str,
@@ -401,6 +478,8 @@ def _validate_fetcher_args(
         _validate_updater_feed(errors, label, args)
     elif fetcher_name == "redirect_probe":
         _validate_redirect_probe(errors, label, args)
+    elif fetcher_name == "json_api":
+        _validate_json_api(errors, label, args)
     elif fetcher_name == "windows11_fido":
         _validate_windows11_fido(errors, label, args)
     elif fetcher_name == "vscode_official":

@@ -335,6 +335,13 @@ jobs:
         if: ${{ always() }}
         run: python scripts/link_health_summary.py data/link-health.json
 
+      - name: Diagnose rule drift and fallbacks
+        if: ${{ always() }}
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/diagnose_drift.py --suggest-github --json-out data/drift-report.json
+
       - name: Upload link health artifact
         if: ${{ always() }}
         uses: actions/upload-artifact@v7
@@ -343,6 +350,7 @@ jobs:
           path: |
             data/link-health.json
             data/coverage-report.json
+            data/drift-report.json
           if-no-files-found: warn
           retention-days: 14
 

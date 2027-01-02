@@ -8,6 +8,10 @@ function app() {
     activeCategory: 'all',
     activePlatform: 'all',
     dark: false,
+    detectedOs: null,
+    detectedArch: null,
+    copiedKey: '',
+    _copyTimer: null,
     fuse: null,
     packages: [],
     stats: {},
@@ -52,6 +56,12 @@ function app() {
         build_date: '构建日期',
         page_date: '页面日期',
         sync_date: '同步日期',
+        detected_device: ({ label }) => `本机：${label}`,
+        filter_my_device: '仅看本机',
+        recommended_badge: '推荐 · 当前设备',
+        copy_cli: '复制命令',
+        copied_cli: '已复制',
+        copy_cli_title: ({ cmd }) => `点击复制安装命令：${cmd}`,
       },
       intl: {
         all: 'All',
@@ -87,6 +97,12 @@ function app() {
         build_date: 'Build Date',
         page_date: 'Page Date',
         sync_date: 'Sync Date',
+        detected_device: ({ label }) => `Device: ${label}`,
+        filter_my_device: 'My OS',
+        recommended_badge: 'Recommended for your device',
+        copy_cli: 'Copy CLI',
+        copied_cli: 'Copied',
+        copy_cli_title: ({ cmd }) => `Click to copy install command: ${cmd}`,
       }
     },
 
@@ -109,6 +125,7 @@ function app() {
       } else {
         this.dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
       }
+      document.documentElement.classList.toggle('dark', this.dark);
 
       // Data is injected by build_web.py.
       const data = window.__PKG_DATA__ || { packages: [], stats: {} };
@@ -123,6 +140,7 @@ function app() {
       // （public_site_url 为空、下载走直链），但统计仍打向国际版后端。
       this.metricsUrl = (data.metrics_url || this.publicSiteUrl || '').replace(/\/$/, '');
       this.directFileExtensions = data.direct_file_extensions || this.directFileExtensions;
+      this.detectClientPlatform();
       this.recordVisit();
 
       // Prefer the top-level generated_at written by sync.py.
@@ -211,8 +229,135 @@ function app() {
     },
 
     // ==== actions ====
+    detectClientPlatform() {
+      const uaData = navigator.userAgentData;
+      const ua = navigator.userAgent || '';
+      const uaLower = ua.toLowerCase();
+      const rawPlat = (uaData?.platform || navigator.platform || ua).toLowerCase();
+
+      if (rawPlat.includes('win')) {
+        this.detectedOs = 'win';
+      } else if (rawPlat.includes('mac') || rawPlat.includes('darwin')) {
+        this.detectedOs = 'mac';
+      } else if (
+        rawPlat.includes('linux') &&
+        !rawPlat.includes('android') &&
+        !uaLower.includes('android')
+      ) {
+        this.detectedOs = 'linux';
+      }
+
+      if (/arm64|aarch64/i.test(ua)) {
+        this.detectedArch = 'arm64';
+      } else if (/x86_64|x64|win64|wow64|amd64/i.test(ua)) {
+        this.detectedArch = 'x64';
+      }
+
+      if (uaData && typeof uaData.getHighEntropyValues === 'function') {
+        uaData.getHighEntropyValues(['architecture', 'bitness', 'platform'])
+          .then(info => {
+            const p = (info.platform || '').toLowerCase();
+            if (p.includes('win')) this.detectedOs = 'win';
+            else if (p.includes('mac')) this.detectedOs = 'mac';
+            else if (p.includes('linux') && !p.includes('android')) this.detectedOs = 'linux';
+
+            const arch = (info.architecture || '').toLowerCase();
+            const bitness = String(info.bitness || '');
+            if (arch === 'arm') {
+              this.detectedArch = bitness === '32' ? null : 'arm64';
+            } else if (arch === 'x86') {
+              this.detectedArch = bitness === '32' ? 'x86' : 'x64';
+            }
+          })
+          .catch(() => {});
+      }
+    },
+
+    detectedDeviceLabel() {
+      if (!this.detectedOs) return '';
+      const osNames = { win: 'Windows', mac: 'macOS', linux: 'Linux' };
+      const base = osNames[this.detectedOs] || this.detectedOs;
+      return this.detectedArch ? `${base} (${this.detectedArch})` : base;
+    },
+
+    isRecommendedAsset(pkg, asset) {
+      if (!this.detectedOs || !asset?.platform || !this.assetAvailable(asset)) return false;
+      const plat = asset.platform;
+      const family = plat.split('-')[0];
+      if (family !== this.detectedOs) return false;
+
+      if (this.detectedArch) {
+        const exact = `${this.detectedOs}-${this.detectedArch}`;
+        if (plat === exact) return true;
+        const hasExact = (pkg?.assets || []).some(
+          a => a.platform === exact && this.assetAvailable(a)
+        );
+        if (hasExact) return false;
+      }
+      return plat === this.detectedOs || plat === `${this.detectedOs}-universal` || !this.detectedArch;
+    },
+
+    installCommands(pkg) {
+      const ids = pkg?.source_ids;
+      if (!ids || typeof ids !== 'object') return [];
+      const defs = [
+        { provider: 'winget',    os: 'win',   label: 'winget',  build: id => `winget install -e --id ${id}` },
+        { provider: 'scoop',     os: 'win',   label: 'scoop',   build: id => `scoop install ${id}` },
+        { provider: 'brew',      os: 'mac',   label: 'brew',    build: id => `brew install --cask ${id}` },
+        { provider: 'flathub',   os: 'linux', label: 'flatpak', build: id => `flatpak install -y flathub ${id}` },
+        { provider: 'snapcraft', os: 'linux', label: 'snap',    build: id => `sudo snap install ${id}` },
+      ];
+      const items = defs
+        .filter(d => typeof ids[d.provider] === 'string' && ids[d.provider].trim())
+        .map(d => ({
+          provider: d.provider,
+          os: d.os,
+          label: d.label,
+          cmd: d.build(ids[d.provider].trim()),
+        }));
+      if (this.detectedOs) {
+        items.sort((a, b) => (b.os === this.detectedOs ? 1 : 0) - (a.os === this.detectedOs ? 1 : 0));
+      }
+      return items;
+    },
+
+    isCopied(pkg, provider) {
+      return this.copiedKey === `${pkg.id}:${provider}`;
+    },
+
+    copyInstallCommand(pkg, item) {
+      const text = item.cmd;
+      const done = () => {
+        this.copiedKey = `${pkg.id}:${item.provider}`;
+        if (this._copyTimer) clearTimeout(this._copyTimer);
+        this._copyTimer = setTimeout(() => { this.copiedKey = ''; }, 1800);
+      };
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(text).then(done).catch(() => {
+          if (this._fallbackCopy(text)) done();
+        });
+      } else if (this._fallbackCopy(text)) {
+        done();
+      }
+    },
+
+    _fallbackCopy(text) {
+      const el = document.createElement('textarea');
+      el.value = text;
+      el.setAttribute('readonly', '');
+      el.style.position = 'fixed';
+      el.style.opacity = '0';
+      document.body.appendChild(el);
+      el.select();
+      let ok = false;
+      try { ok = Boolean(document.execCommand('copy')); } catch {}
+      document.body.removeChild(el);
+      return ok;
+    },
+
     toggleDark() {
       this.dark = !this.dark;
+      document.documentElement.classList.toggle('dark', this.dark);
       localStorage.setItem('theme', this.dark ? 'dark' : 'light');
     },
 
@@ -291,7 +436,7 @@ function app() {
     },
 
     // ==== platform badge colors (filled=direct, outline=landing page) ====
-    badgeClass(platform, url, linkKind = null) {
+    badgeClass(platform, url, linkKind = null, recommended = false) {
       const family = platform.split('-')[0];
       const direct = this.isDirectLink(url, linkKind);
       const colorMap = {
@@ -312,7 +457,14 @@ function app() {
         direct: 'bg-violet-50  text-violet-700 hover:bg-violet-100 dark:bg-violet-950/40 dark:text-violet-300 dark:hover:bg-violet-900/40',
         page:   'ring-1 ring-violet-300 text-violet-600 hover:bg-violet-50 dark:ring-violet-700 dark:text-violet-400 dark:hover:bg-violet-950/30',
       };
-      return colors[direct ? 'direct' : 'page'];
+      const base = colors[direct ? 'direct' : 'page'];
+      if (!recommended) return base;
+      // 去掉 page 变体自带的 ring-1/ring-*，避免与推荐高亮 ring-2 ring-violet-* 发生 Tailwind 样式冲突
+      const cleaned = base
+        .split(/\s+/)
+        .filter(cls => cls && !/^(?:dark:)?ring(?:-\S+)?$/.test(cls))
+        .join(' ');
+      return `${cleaned} ring-2 ring-violet-500/80 dark:ring-violet-400/80`;
     },
 
     statusText() {
@@ -352,17 +504,18 @@ function app() {
       return this.msg('warnings', { warnings: pkg.warnings || [] });
     },
 
-    assetTitle(asset) {
+    assetTitle(asset, recommended = false) {
       if (!this.assetAvailable(asset)) {
         return this.edition === 'intl' ? 'Unavailable; pending verification' : '暂不可用，待核验';
       }
+      const prefix = recommended ? `${this.t('recommended_badge')} · ` : '';
       if (this.isDirectLink(asset.url, asset.link_kind)) {
-        return this.msg('direct_download', {
+        return prefix + this.msg('direct_download', {
           platform: asset.platform,
           size: asset.size ? this.formatSize(asset.size) : '',
         });
       }
-      return this.msg('landing_download', { platform: asset.platform });
+      return prefix + this.msg('landing_download', { platform: asset.platform });
     },
 
     // ==== formatting helpers ====
@@ -440,9 +593,20 @@ function app() {
         'Official n8n project page; deployed via npm or docker': 'n8n 官方项目页；通过 npm 或 Docker 部署',
         'Official Appsmith project page; deployed as container': 'Appsmith 官方项目页；以容器部署',
         'Official NocoDB project page; deployed via npm or docker': 'NocoDB 官方项目页；通过 npm 或 Docker 部署',
+        'HashiCorp Releases API': 'HashiCorp 官方发布 API',
+        'Go official releases JSON API': 'Go 官方发布 JSON API',
+        'JetBrains Data Services API': 'JetBrains 官方发布 API',
+        'Python.org official releases API': 'Python.org 官方发布 API',
+        'Tailscale official packages JSON API': 'Tailscale 官方包索引 API',
+        'Plex official downloads JSON API': 'Plex 官方下载 JSON API',
+        'HTTP redirect/header probe': '官方直链重定向探测',
+        'Official JSON API': '官方 JSON API',
       };
       if (exact[source]) return exact[source];
       const patterns = [
+        [/^Self-update feed \((.+)\)$/, '客户端自更新源 ($1)'],
+        [/^flathub store: (.+)$/, 'Flathub 商店: $1'],
+        [/^snapcraft store: (.+)$/, 'Snapcraft 商店: $1'],
         [/^Official (.+?) download page; no public version API$/, '$1 官方下载页 · 无公开版本 API'],
         [/^Official (.+?) downloads page; no public version API$/, '$1 官方下载页 · 无公开版本 API'],
         [/^Official (.+?) download endpoint; no public version API$/, '$1 官方下载直链 · 无公开版本 API'],

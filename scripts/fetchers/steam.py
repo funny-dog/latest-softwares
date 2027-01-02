@@ -15,6 +15,7 @@ from typing import Any
 
 import requests
 
+from ..link_utils import LINK_KIND_DIRECT
 from ..net import get
 from .base import (
     VERSION_KIND_BUILD_DATE,
@@ -53,7 +54,7 @@ def fetch(args: dict[str, Any]) -> FetchResult:
             AssetInfo(
                 platform=spec["platform"],
                 url=spec["download_url"],
-                link_kind=spec.get("link_kind"),
+                link_kind=spec.get("link_kind", LINK_KIND_DIRECT),
             )
         )
 

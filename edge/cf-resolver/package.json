@@ -1,0 +1,8 @@
+{
+  "name": "latest-softwares-edge-resolver",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test worker.test.mjs"
+  }
+}

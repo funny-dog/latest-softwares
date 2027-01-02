@@ -10,7 +10,7 @@ from urllib.parse import unquote, urljoin, urlsplit
 
 from app_core.downloads import is_http_url, parse_time, url_expiry
 from scripts.link_utils import is_direct_link
-from scripts.net import base_headers, browser_headers, get
+from scripts.net import base_headers, browser_headers, curl_cffi_available, get
 
 _GITHUB_HOSTS = {
     "github.com",
@@ -112,11 +112,8 @@ def _fetch_check(current: str, asset: dict, url: str):
     "明确因 UA 被拒"的状态码，换同步器 UA 重试一次。仍失败则按原逻辑
     处理——403 依然会被判为 restricted，不会被当成成功。
     """
-    range_headers = (
-        {"Range": "bytes=0-65535"}
-        if is_direct_link(url, asset.get("link_kind"))
-        else None
-    )
+    is_direct = is_direct_link(url, asset.get("link_kind"))
+    range_headers = {"Range": "bytes=0-65535"} if is_direct else None
     response = get(
         current,
         stream=True,
@@ -125,9 +122,13 @@ def _fetch_check(current: str, asset: dict, url: str):
         retries=2,
         headers=browser_headers(range_headers),
     )
-    if response.status_code in _UA_REJECTED_STATUSES:
+    # 部分 CDN（如 Cloudflare 后方的 JetBrains CDN）在检测到 requests TLS + 浏览器 UA 失配时
+    # 会返回伪装 404 而非 403；直链遇到 404 时同样用同步器 UA 复核一次（真 404 依然返回 404）。
+    if response.status_code in _UA_REJECTED_STATUSES or (
+        is_direct and response.status_code == 404
+    ):
         response.close()
-        return get(
+        response = get(
             current,
             stream=True,
             allow_redirects=False,
@@ -135,6 +136,18 @@ def _fetch_check(current: str, asset: dict, url: str):
             retries=2,
             headers=base_headers(range_headers),
         )
+        if response.status_code in _UA_REJECTED_STATUSES and curl_cffi_available():
+            response.close()
+            # 不传截断版 browser_headers，让 curl_cffi 发送与 TLS 指纹配套的完整浏览器头
+            return get(
+                current,
+                stream=True,
+                allow_redirects=False,
+                timeout=15,
+                retries=1,
+                headers=range_headers,
+                impersonate=True,
+            )
     return response
 
 

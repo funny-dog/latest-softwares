@@ -12,6 +12,12 @@ dependencies = [
     "libsql>=0.1.11",
 ]
 
+[project.optional-dependencies]
+# 可选反爬 TLS/HTTP2 浏览器指纹模拟；未安装时 scripts/net.py 自动降级到 requests。
+antibot = [
+    "curl_cffi>=0.7.0",
+]
+
 [tool.fastapi]
 # FastAPI Cloud 自动检测入口；这里显式声明以确保正确
 entrypoint = "main:app"

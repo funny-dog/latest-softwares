@@ -25,20 +25,24 @@ def _get_pattern(pkg: dict, platform: str, version: str = "") -> str:
 
 def test_docker_desktop_official_docs_configured(packages_map: dict[str, dict]) -> None:
     pkg = packages_map["docker-desktop"]
-    assert pkg["fetcher"] == "download_page"
+    assert pkg["fetcher"] == "updater_feed"
+    assert pkg["args"]["format"] == "sparkle"
     platforms = {
-        spec["platform"]: spec["download_url"] for spec in pkg["args"]["platforms"]
+        spec["platform"]: spec["feed_url"] for spec in pkg["args"]["platforms"]
     }
     assert (
-        platforms["win-x64"]
-        == "https://docs.docker.com/desktop/setup/install/windows-install/"
+        platforms["win-x64"] == "https://desktop.docker.com/win/main/amd64/appcast.xml"
     )
     assert (
-        platforms["mac-universal"]
-        == "https://docs.docker.com/desktop/setup/install/mac-install/"
+        platforms["mac-arm64"]
+        == "https://desktop.docker.com/mac/main/arm64/appcast.xml"
     )
     assert (
-        platforms["linux-x64"] == "https://docs.docker.com/desktop/setup/install/linux/"
+        platforms["mac-x64"] == "https://desktop.docker.com/mac/main/amd64/appcast.xml"
+    )
+    assert (
+        platforms["linux-x64"]
+        == "https://desktop.docker.com/linux/main/amd64/appcast.xml"
     )
 
 

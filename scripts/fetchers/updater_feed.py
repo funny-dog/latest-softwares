@@ -10,7 +10,7 @@ from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import PurePosixPath
 from typing import Any
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import unquote, urljoin, urlsplit
 
 import yaml
 
@@ -20,7 +20,7 @@ from ..net import get
 from .base import VERSION_KIND_RELEASE, AssetInfo, FetchError, FetchResult
 
 TIMEOUT = 30
-SUPPORTED_FORMATS = frozenset({"electron", "sparkle", "json"})
+SUPPORTED_FORMATS = frozenset({"electron", "sparkle", "json", "tauri"})
 
 
 def _natural_version_key(version: str) -> tuple[tuple[int, int | str], ...]:
@@ -43,7 +43,7 @@ def _fetch_text(url: str) -> str:
 
 
 def _url_filename(url: str) -> str:
-    return PurePosixPath(urlsplit(url).path).name
+    return unquote(PurePosixPath(urlsplit(url).path).name)
 
 
 def _parse_electron_feed(
@@ -154,10 +154,14 @@ def _child_text_by_local(elem: ET.Element, name: str) -> str | None:
 def _parse_rfc2822_date(raw: str | None) -> str | None:
     if not raw:
         return None
+    text = raw.strip()
     try:
-        dt = parsedate_to_datetime(raw)
+        dt = parsedate_to_datetime(text)
     except (TypeError, ValueError):
-        return None
+        try:
+            dt = datetime.fromisoformat(text.replace("Z", "+00:00"))
+        except ValueError:
+            return None
     if dt is None:
         return None
     if dt.tzinfo is None:
@@ -202,7 +206,7 @@ def _parse_sparkle_feed(
             if not version:
                 continue
 
-            resolved = urljoin(feed_url, raw_url)
+            resolved = urljoin(feed_url, raw_url.replace(" ", "%20"))
             if not is_http_url(resolved):
                 continue
             if pattern:
@@ -228,6 +232,58 @@ def _parse_sparkle_feed(
     return version, chosen_url, size, None, released_at
 
 
+def _get_nested(data: dict[str, Any], key: str) -> Any:
+    current: Any = data
+    for segment in key.split("."):
+        if isinstance(current, dict) and segment in current:
+            current = current[segment]
+        else:
+            return None
+    return current
+
+
+def _parse_tauri_feed(
+    feed_text: str,
+    feed_url: str,
+    *,
+    target: str | None = None,
+) -> tuple[str, str, int | None, str | None, str | None]:
+    try:
+        data = json.loads(feed_text)
+    except ValueError as exc:
+        raise FetchError(f"updater_feed: invalid Tauri JSON feed: {exc}") from exc
+    if not isinstance(data, dict):
+        raise FetchError("updater_feed: Tauri feed is not an object")
+
+    raw_version = data.get("version")
+    if raw_version is None or isinstance(raw_version, (dict, list, bool)):
+        raise FetchError("updater_feed: Tauri feed missing version")
+    version = re.sub(r"^[vV](?=\d)", "", str(raw_version).strip())
+    if not version:
+        raise FetchError("updater_feed: Tauri feed missing version")
+
+    platforms_map = data.get("platforms")
+    if not isinstance(platforms_map, dict) or not platforms_map:
+        raise FetchError("updater_feed: Tauri feed missing platforms mapping")
+    if not target or target not in platforms_map:
+        raise FetchError(f"updater_feed: Tauri feed missing target {target!r}")
+    entry = platforms_map[target]
+    if not isinstance(entry, dict) or not str(entry.get("url") or "").strip():
+        raise FetchError(f"updater_feed: Tauri target {target!r} missing url")
+
+    chosen_url = urljoin(feed_url, str(entry["url"]).strip())
+    if not is_http_url(chosen_url):
+        raise FetchError("updater_feed: Tauri resolved asset URL is invalid")
+
+    pub_date = data.get("pub_date") or data.get("releaseDate")
+    released_at = (
+        str(pub_date).strip()
+        if isinstance(pub_date, str) and pub_date.strip()
+        else None
+    )
+    return version, chosen_url, None, None, released_at
+
+
 def _parse_json_feed(
     feed_text: str,
     feed_url: str,
@@ -244,7 +300,13 @@ def _parse_json_feed(
 
     ver_keys = (version_key,) if version_key else ("version", "productVersion", "name")
     version = next(
-        (str(data[k]).strip() for k in ver_keys if k in data and str(data[k]).strip()),
+        (
+            str(val).strip()
+            for k in ver_keys
+            if (val := _get_nested(data, k)) is not None
+            and not isinstance(val, (dict, list, bool))
+            and str(val).strip()
+        ),
         "",
     )
     if not version:
@@ -252,7 +314,13 @@ def _parse_json_feed(
 
     url_keys = (url_key,) if url_key else ("url", "downloadUrl")
     raw_url = next(
-        (str(data[k]).strip() for k in url_keys if k in data and str(data[k]).strip()),
+        (
+            str(val).strip()
+            for k in url_keys
+            if (val := _get_nested(data, k)) is not None
+            and not isinstance(val, (dict, list, bool))
+            and str(val).strip()
+        ),
         "",
     )
     if not raw_url:
@@ -327,6 +395,12 @@ def fetch(args: dict[str, Any]) -> FetchResult:
                 feed_url,
                 pattern=str(pattern) if pattern else None,
                 os_filter=str(spec["os"]) if spec.get("os") else None,
+            )
+        elif fmt == "tauri":
+            ver, asset_url, size, sha256, rel_at = _parse_tauri_feed(
+                feed_text,
+                feed_url,
+                target=str(spec.get("target") or "") or None,
             )
         else:
             ver, asset_url, size, sha256, rel_at = _parse_json_feed(

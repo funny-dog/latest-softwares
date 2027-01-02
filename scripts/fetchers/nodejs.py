@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from ..link_utils import LINK_KIND_DIRECT
 from ..net import get_json
 from .base import (
     VERSION_KIND_RELEASE,
@@ -48,7 +49,7 @@ def fetch(args: dict[str, Any]) -> FetchResult:
             AssetInfo(
                 platform=spec["platform"],
                 url=DOWNLOAD_URL_TMPL.format(version=version, filename=filename),
-                link_kind=spec.get("link_kind"),
+                link_kind=spec.get("link_kind", LINK_KIND_DIRECT),
             )
         )
 

@@ -1,0 +1,9 @@
+{
+  // Cloudflare Workers 动态直链解析器配置（与 cf deploy / wrangler-action 兼容）
+  "name": "latest-softwares-edge-resolver",
+  "main": "worker.js",
+  "compatibility_date": "2026-01-01",
+  "vars": {
+    "CACHE_TTL_SECONDS": "300"
+  }
+}

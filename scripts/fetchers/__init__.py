@@ -25,7 +25,7 @@ from . import nvidia_app, qq, wechat, yy
 from . import package_manifest, aliyundrive
 from . import blender
 from . import virtualbox
-from . import linux_store, redirect_probe, updater_feed
+from . import linux_store, redirect_probe, updater_feed, json_api
 
 
 FETCHERS: dict[str, Callable[[dict], FetchResult]] = {
@@ -34,6 +34,7 @@ FETCHERS: dict[str, Callable[[dict], FetchResult]] = {
     "linux_store": linux_store.fetch,
     "updater_feed": updater_feed.fetch,
     "redirect_probe": redirect_probe.fetch,
+    "json_api": json_api.fetch,
     "windows11_fido": windows11_fido.fetch,
     "vscode_official": vscode.fetch,
     "chrome_official": chrome.fetch,

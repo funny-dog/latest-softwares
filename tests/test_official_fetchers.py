@@ -4,10 +4,12 @@ import pytest
 
 from scripts.fetchers import (
     blender,
+    chrome,
     download_page,
     fedora,
     firefox,
     nodejs,
+    steam,
     ubuntu,
     virtualbox,
 )
@@ -71,6 +73,7 @@ def test_nodejs_fetcher_uses_latest_lts_release(monkeypatch):
 
     assert result.version == "24.11.1"
     assert result.version_source == nodejs.VERSION_SOURCE
+    assert all(asset.link_kind == "direct" for asset in result.assets)
     assert result.assets[0].url.endswith("/v24.11.1/node-v24.11.1-win-x64.zip")
     assert result.assets[1].url.endswith("/v24.11.1/node-v24.11.1-linux-x64.tar.xz")
 
@@ -400,3 +403,42 @@ def test_virtualbox_fetcher_rejects_missing_or_ambiguous_pattern(monkeypatch):
                 ]
             }
         )
+
+
+def test_chrome_and_steam_default_link_kind_to_direct(monkeypatch):
+    monkeypatch.setattr(
+        chrome, "get_json", lambda *_, **__: {"versions": [{"version": "135.0.0.1"}]}
+    )
+    chrome_res = chrome.fetch(
+        {
+            "platforms": [
+                {
+                    "platform": "win-x64",
+                    "os_key": "win64",
+                    "channel": "stable",
+                    "download_url": "https://dl.google.com/chrome/install/standalonesetup64.exe",
+                }
+            ]
+        }
+    )
+    assert chrome_res.version == "135.0.0.1"
+    assert chrome_res.assets[0].link_kind == "direct"
+
+    class _SteamResp:
+        text = '"version" "1769731672"'
+
+        def raise_for_status(self):
+            return None
+
+    monkeypatch.setattr(steam, "get", lambda *_, **__: _SteamResp())
+    steam_res = steam.fetch(
+        {
+            "platforms": [
+                {
+                    "platform": "win-x64",
+                    "download_url": "https://cdn.fastly.steamstatic.com/client/installer/SteamSetup.exe",
+                }
+            ]
+        }
+    )
+    assert steam_res.assets[0].link_kind == "direct"

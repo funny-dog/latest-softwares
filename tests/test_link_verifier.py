@@ -524,3 +524,82 @@ def test_direct_link_rejects_insufficient_evidence_when_unknown_content_type(
     )
     assert result["status"] == "unverified"
     assert result["reason"] == "insufficient download response evidence"
+
+
+def test_http_403_curl_cffi_retry_preserves_impersonated_browser_headers(monkeypatch):
+    """启用 curl_cffi 指纹模拟重试时，只传 Range，不覆盖 curl_cffi 配套的真实浏览器 UA。"""
+    calls: list[dict] = []
+    responses = iter([Response(status=403), Response(status=403), Response()])
+
+    def fake_get(url, **kwargs):
+        calls.append(kwargs)
+        return next(responses)
+
+    monkeypatch.setattr(link_verifier, "get", fake_get)
+    monkeypatch.setattr(link_verifier, "curl_cffi_available", lambda: True)
+
+    result = link_verifier.verify_link(
+        {"url": "https://example.test/app-x64.exe", "platform": "win-x64"},
+        CONFIG,
+        now=NOW,
+    )
+
+    assert result["status"] == "verified"
+    assert len(calls) == 3
+    assert calls[2].get("impersonate") is True
+    assert calls[2]["headers"] == {"Range": "bytes=0-65535"}
+
+
+def test_direct_link_404_retries_with_sync_user_agent_for_waf_stealth_404(monkeypatch):
+    """Cloudflare 等 WAF 对浏览器 UA/TLS 失配返回伪装 404 时，直链换同步器 UA 复核应通过。"""
+    from scripts.net import BROWSER_USER_AGENT, USER_AGENT
+
+    calls: list[dict] = []
+    stealth_404 = Response(status=404, headers={"Content-Type": "text/html"})
+    ok = Response(headers={"Content-Type": "binary/octet-stream"})
+
+    def fake_get(url, **kwargs):
+        calls.append(kwargs["headers"])
+        return stealth_404 if len(calls) == 1 else ok
+
+    monkeypatch.setattr(link_verifier, "get", fake_get)
+    result = link_verifier.verify_link(
+        {
+            "url": "https://example.test/toolbox-x64.exe",
+            "platform": "win-x64",
+            "link_kind": "direct",
+        },
+        CONFIG,
+        now=NOW,
+    )
+
+    assert result["status"] == "verified"
+    assert len(calls) == 2
+    assert calls[0]["User-Agent"] == BROWSER_USER_AGENT
+    assert calls[1]["User-Agent"] == USER_AGENT
+    assert stealth_404.closed
+
+
+def test_direct_link_404_persists_after_retry_is_failed(monkeypatch):
+    """真实 404 经同步器 UA 复核后仍为 404，必须继续判为 failed。"""
+    calls: list[dict] = []
+    not_found = Response(status=404)
+
+    def fake_get(url, **kwargs):
+        calls.append(kwargs["headers"])
+        return not_found
+
+    monkeypatch.setattr(link_verifier, "get", fake_get)
+    result = link_verifier.verify_link(
+        {
+            "url": "https://example.test/missing-x64.exe",
+            "platform": "win-x64",
+            "link_kind": "direct",
+        },
+        CONFIG,
+        now=NOW,
+    )
+
+    assert result["status"] == "failed"
+    assert result["reason"] == "HTTP 404"
+    assert len(calls) == 2

@@ -96,6 +96,8 @@ runs:
           tests/test_everything.py \
           tests/test_linux_store.py \
           tests/test_updater_fetchers.py \
+          tests/test_json_api.py \
+          tests/test_diagnose_drift.py \
           -q
 
     - name: Test - discover

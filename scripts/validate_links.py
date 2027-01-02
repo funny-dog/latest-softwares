@@ -259,14 +259,20 @@ def validate_and_fix(
         expiry = parse_time(verification.get("valid_until"))
         if expiry:
             next_at = min(next_at, expiry)
-        history = old.get("history", [])[-9:] + [
-            {
-                "at": now.isoformat(timespec="seconds"),
-                "url": asset["url"],
-                "status": attempt["status"],
-                "reason": attempt.get("reason"),
-            }
-        ]
+        history_entry: dict[str, Any] = {
+            "at": now.isoformat(timespec="seconds"),
+            "url": asset["url"],
+            "status": attempt["status"],
+            "reason": attempt.get("reason"),
+        }
+        attempt_final = attempt.get("final_url")
+        if (
+            isinstance(attempt_final, str)
+            and attempt_final
+            and attempt_final != asset["url"]
+        ):
+            history_entry["final_url"] = attempt_final
+        history = old.get("history", [])[-9:] + [history_entry]
         successes = dict(old.get("successes", {}))
         invalidated = list(old.get("invalidated", []))
         if carry_over:

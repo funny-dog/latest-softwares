@@ -117,8 +117,8 @@ packages:
     assets:
     - platform: win-x64
       pattern: biliupR-*-x86_64-windows.zip
-    - platform: mac-x64
-      pattern: biliupR-*-x86_64-macos.tar.xz
+    - platform: mac-arm64
+      pattern: biliupR-*-aarch64-macos.tar.xz
     - platform: linux-x64
       pattern: biliupR-*-x86_64-linux.tar.xz
   desc_cn: B 站直播/视频录制上传工具
@@ -342,25 +342,29 @@ packages:
   editions:
   - cn
   homepage: https://chatboxai.app/
-  fetcher: download_page
+  fetcher: updater_feed
+  source_ids:
+    winget: Bin-Huang.Chatbox
+    brew: chatbox
   args:
-    source: Official Chatbox download page
-    homepage: https://chatboxai.app/
+    format: electron
+    source: Chatbox official Electron updater feed
     platforms:
     - platform: win-x64
-      download_url: https://chatboxai.app/
-      link_kind: landing_page
+      feed_url: https://download.chatboxai.app/releases/latest.yml
+      pattern: Chatbox-*-Setup.exe
     - platform: mac-arm64
-      download_url: https://chatboxai.app/
-      link_kind: landing_page
+      feed_url: https://download.chatboxai.app/releases/latest-mac.yml
+      pattern: Chatbox-*-arm64.dmg
     - platform: mac-x64
-      download_url: https://chatboxai.app/
-      link_kind: landing_page
+      feed_url: https://download.chatboxai.app/releases/latest-mac.yml
+      pattern: Chatbox-{version}.dmg
     - platform: linux-x64
-      download_url: https://chatboxai.app/
-      link_kind: landing_page
+      feed_url: https://download.chatboxai.app/releases/latest-linux.yml
+      pattern: Chatbox-*-x86_64.AppImage
   desc_cn: 跨平台 AI 桌面客户端，支持 OpenAI/Claude/本地模型
   desc_en: Cross-platform AI desktop client supporting OpenAI/Claude/local models
+
 - id: gitea
   name: Gitea
   category: Cloud & DevOps
@@ -406,7 +410,7 @@ packages:
     repo: PowerShell/PowerShell
     assets:
     - platform: win-x64
-      pattern: PowerShell-*-win-x64.msi
+      pattern: PowerShell-*-win-x64.zip
     - platform: mac-arm64
       pattern: powershell-[0-9]*-osx-arm64.pkg
     - platform: mac-x64
@@ -452,17 +456,26 @@ packages:
   editions:
   - cn
   homepage: https://www.jianguoyun.com/
-  fetcher: download_page
+  fetcher: package_manifest
+  source_ids:
+    winget: Nutstore.Nutstore
+    brew: nutstore
+  verification:
+    allowed_hosts:
+    - pkg-cdn.jianguoyun.com
   args:
-    platforms:
-    - platform: win-x64
-      download_url: https://www.jianguoyun.com/s/downloads
-      link_kind: landing_page
-    - platform: mac-x64
-      download_url: https://www.jianguoyun.com/s/downloads
-      link_kind: landing_page
+    sources:
+    - provider: winget
+      package: Nutstore.Nutstore
+      platforms:
+      - platform: win-x86
+    - provider: brew
+      package: nutstore
+      platforms:
+      - platform: mac
   desc_cn: 支持增量同步的云存储服务，办公文档协作
   desc_en: Cloud storage with incremental sync and office document collaboration
+
 - id: dingtalk
   name: 钉钉
   category: Messaging
@@ -580,20 +593,23 @@ packages:
   editions:
   - cn
   homepage: https://www.qianwen.com/
-  fetcher: download_page
+  fetcher: package_manifest
+  source_ids:
+    winget: Alibaba.Qianwen
+    brew: qianwen
   args:
-    platforms:
-    - platform: win-x64
-      download_url: https://www.qianwen.com/download
-      link_kind: landing_page
-    - platform: mac-x64
-      download_url: https://www.qianwen.com/download
-      link_kind: landing_page
-  verification:
-    identity_terms:
-    - 千问
+    sources:
+    - provider: winget
+      package: Alibaba.Qianwen
+      platforms:
+      - platform: win-x64
+    - provider: brew
+      package: qianwen
+      platforms:
+      - platform: mac-universal
   desc_cn: 阿里云大模型 AI 助手，多模态理解和创作
   desc_en: Alibaba Cloud's LLM assistant with multimodal understanding and creation
+
 - id: chatglm
   name: 智谱清言
   category: AI Tools
@@ -768,6 +784,8 @@ packages:
   - cn
   homepage: https://sunlogin.oray.com/
   fetcher: download_page
+  source_ids:
+    brew: sunlogincontrol
   args:
     platforms:
     - platform: win-x64
@@ -778,6 +796,7 @@ packages:
       link_kind: landing_page
   desc_cn: 贝锐旗下远程控制软件，跨设备远程桌面
   desc_en: Oray's remote control software for cross-device remote desktop
+
 - id: todesk
   name: ToDesk
   category: System Utilities
@@ -785,6 +804,8 @@ packages:
   - cn
   homepage: https://www.todesk.com/
   fetcher: download_page
+  source_ids:
+    winget: Youqu.ToDesk
   args:
     platforms:
     - platform: win-x64
@@ -795,23 +816,24 @@ packages:
       link_kind: landing_page
   desc_cn: 免费流畅的远程控制软件，低延迟桌面共享
   desc_en: Free and smooth remote control software with low-latency desktop sharing
+
 - id: 360ee
   name: 360 极速浏览器
   category: Browsers
   editions:
   - cn
   homepage: https://browser.360.cn/ee/
-  fetcher: download_page
+  fetcher: package_manifest
+  source_ids:
+    winget: 360.360Chrome.X
   args:
+    provider: winget
+    package: 360.360Chrome.X
     platforms:
     - platform: win-x64
-      download_url: https://browser.360.cn/ee/
-      link_kind: landing_page
-  verification:
-    identity_terms:
-    - 360极速浏览器
   desc_cn: 基于 Chromium 的国产浏览器，双核极速切换
   desc_en: Chromium-based Chinese browser with dual-engine fast switching
+
 - id: youdao-note
   name: 有道云笔记
   category: Productivity
@@ -838,6 +860,8 @@ packages:
   - cn
   homepage: https://www.foxitsoftware.cn/
   fetcher: download_page
+  source_ids:
+    winget: Foxit.FoxitReader
   args:
     platforms:
     - platform: win-x64
@@ -848,6 +872,7 @@ packages:
     - 福昕PDF
   desc_cn: 国产 PDF 阅读器和编辑器，轻量快速
   desc_en: Chinese PDF reader and editor, lightweight and fast
+
 - id: picgo
   name: PicGo
   category: Developer Tools
@@ -902,17 +927,21 @@ packages:
   editions:
   - cn
   homepage: https://uu.163.com/
-  fetcher: download_page
+  fetcher: redirect_probe
+  source_ids:
+    brew: uu-booster
+  verification:
+    allowed_hosts:
+    - uu.gdl.netease.com
   args:
     platforms:
     - platform: win-x64
-      download_url: https://uu.163.com/download/
-      link_kind: landing_page
-  verification:
-    identity_terms:
-    - 网易UU加速器
+      url: https://adl.netease.com/d/g/uu/c/gw?type=pc&direct=1
+    - platform: mac
+      url: https://adl.netease.com/d/g/uu/c/gw?type=mac&direct=1
   desc_cn: 网易游戏加速器，降低延迟优化网络
   desc_en: NetEase's game accelerator for reducing latency and optimizing network
+
 - id: sogou-input
   name: 搜狗输入法
   category: System Utilities
@@ -965,6 +994,9 @@ packages:
   - cn
   homepage: https://www.ximalaya.com/
   fetcher: download_page
+  source_ids:
+    winget: Ximalaya.Ximalaya
+    brew: ximalaya
   args:
     platforms:
     - platform: win-x64
@@ -975,6 +1007,7 @@ packages:
       link_kind: landing_page
   desc_cn: 国内最大音频平台，有声书/播客/相声/课程
   desc_en: China's largest audio platform for audiobooks, podcasts, and courses
+
 - id: youdao-dict
   name: 网易有道词典
   category: Productivity
@@ -1031,6 +1064,8 @@ packages:
   - cn
   homepage: https://pc.meitu.com/
   fetcher: download_page
+  source_ids:
+    brew: meituxiuxiu
   args:
     platforms:
     - platform: win-x64
@@ -1038,6 +1073,7 @@ packages:
       link_kind: landing_page
   desc_cn: 国民级图片编辑工具，一键美颜和滤镜
   desc_en: Popular image editing tool with one-click beauty and filters
+
 - id: format-factory
   name: 格式工厂
   category: Utilities
@@ -1058,17 +1094,17 @@ packages:
   editions:
   - cn
   homepage: https://yasuo.360.cn/
-  fetcher: download_page
+  fetcher: package_manifest
+  source_ids:
+    winget: 360.360Zip
   args:
+    provider: winget
+    package: 360.360Zip
     platforms:
-    - platform: win-x64
-      download_url: https://yasuo.360.cn/
-      link_kind: landing_page
-  verification:
-    identity_terms:
-    - 360压缩
+    - platform: win-x86
   desc_cn: 免费解压缩软件，支持多种压缩格式
   desc_en: Free decompression software supporting multiple archive formats
+
 - id: tencent-pc-manager
   name: 腾讯电脑管家
   category: Security & Privacy
@@ -1120,60 +1156,82 @@ packages:
   editions:
   - cn
   homepage: https://www.weiyun.com/
-  fetcher: download_page
+  fetcher: package_manifest
+  source_ids:
+    winget: Tencent.Weiyun
+    brew: weiyun
   args:
-    platforms:
-    - platform: win-x64
-      download_url: https://www.weiyun.com/download
-      link_kind: landing_page
+    sources:
+    - provider: winget
+      package: Tencent.Weiyun
+      platforms:
+      - platform: win-x64
+      - platform: win-x86
+    - provider: brew
+      package: weiyun
+      platforms:
+      - platform: mac-x64
   desc_cn: 腾讯云存储服务，文件同步和在线预览
   desc_en: Tencent's cloud storage service with file sync and online preview
+
 - id: wps-pdf
   name: WPS PDF
   category: Productivity
   editions:
   - cn
   homepage: https://www.wps.cn/
-  fetcher: download_page
+  fetcher: package_manifest
+  source_ids:
+    winget: Kingsoft.KingsoftPDF
   args:
+    provider: winget
+    package: Kingsoft.KingsoftPDF
     platforms:
-    - platform: win-x64
-      download_url: https://www.wps.cn/product/wps-pdf
-      link_kind: landing_page
+    - platform: win-x86
   desc_cn: WPS 出品的 PDF 工具，阅读/编辑/转换一体化
   desc_en: PDF tool by WPS with reading, editing, and conversion in one
+
 - id: netease-mail
   name: 网易邮箱大师
   category: Productivity
   editions:
   - cn
   homepage: https://dashi.163.com/
-  fetcher: download_page
+  fetcher: package_manifest
+  source_ids:
+    winget: NetEase.MailMaster
+    brew: mailmaster
   args:
-    platforms:
-    - platform: win-x64
-      download_url: https://dashi.163.com/
-      link_kind: landing_page
-    - platform: mac-x64
-      download_url: https://dashi.163.com/
-      link_kind: landing_page
+    sources:
+    - provider: winget
+      package: NetEase.MailMaster
+      platforms:
+      - platform: win-x86
+    - provider: brew
+      package: mailmaster
+      platforms:
+      - platform: mac
   desc_cn: 网易邮件客户端，多邮箱聚合管理
   desc_en: NetEase email client with multi-account aggregation
+
 - id: potplayer-cn
   name: PotPlayer
   category: Media Players
   editions:
   - cn
   homepage: https://potplayer.daum.net/
-  fetcher: download_page
+  fetcher: package_manifest
+  source_ids:
+    winget: Daum.PotPlayer
   args:
-    source: Official Kakao CDN installer (latest build)
+    provider: winget
+    package: Daum.PotPlayer
     platforms:
     - platform: win-x64
-      download_url: https://t1.kakaocdn.net/potplayer/PotPlayer/Version/Latest/PotPlayerSetup64.exe
-      link_kind: direct
+    - platform: win-x86
   desc_cn: 高性能视频播放器，支持多种格式和硬件加速
   desc_en: High-performance video player with multi-format and hardware acceleration
+
 - id: jianying
   name: 剪映专业版
   category: Media Players
@@ -1212,17 +1270,22 @@ packages:
   editions:
   - cn
   homepage: https://www.foxmail.com/
-  fetcher: download_page
+  fetcher: redirect_probe
+  source_ids:
+    winget: Tencent.Foxmail
+    brew: foxmail
+  verification:
+    allowed_hosts:
+    - dl.foxmail.com
   args:
     platforms:
     - platform: win-x64
-      download_url: https://www.foxmail.com/
-      link_kind: landing_page
+      url: https://www.foxmail.com/win/download
     - platform: mac-universal
-      download_url: https://www.foxmail.com/
-      link_kind: landing_page
+      url: https://www.foxmail.com/mac/download
   desc_cn: 腾讯出品的经典邮件客户端，多账号统一管理
   desc_en: Classic email client by Tencent with unified multi-account management
+
 - id: youku
   name: 优酷
   category: Media Players
@@ -1246,6 +1309,8 @@ packages:
   - cn
   homepage: https://www.mgtv.com/
   fetcher: download_page
+  source_ids:
+    brew: imgotv
   args:
     platforms:
     - platform: win-x64
@@ -1256,6 +1321,7 @@ packages:
       link_kind: landing_page
   desc_cn: 湖南广电旗下视频平台，综艺与自制剧资源丰富
   desc_en: Hunan TV video platform rich in variety shows and originals
+
 - id: iciba
   name: 金山词霸
   category: Productivity
@@ -1263,6 +1329,8 @@ packages:
   - cn
   homepage: https://www.iciba.com/
   fetcher: download_page
+  source_ids:
+    winget: Kingsoft.PowerWord
   args:
     platforms:
     - platform: win-x64
@@ -1273,23 +1341,30 @@ packages:
       link_kind: landing_page
   desc_cn: 金山出品的老牌词典翻译工具，海量权威词库
   desc_en: Veteran dictionary and translation tool by Kingsoft with authoritative corpus
+
 - id: eudic
   name: 欧路词典
   category: Productivity
   editions:
   - cn
   homepage: https://www.eudic.net/
-  fetcher: download_page
+  fetcher: package_manifest
+  source_ids:
+    winget: EuSoft.Eudic
+    brew: eudic
   args:
-    platforms:
-    - platform: win-x64
-      download_url: https://www.eudic.net/
-      link_kind: landing_page
-    - platform: mac-universal
-      download_url: https://www.eudic.net/
-      link_kind: landing_page
+    sources:
+    - provider: winget
+      package: EuSoft.Eudic
+      platforms:
+      - platform: win-x64
+    - provider: brew
+      package: eudic
+      platforms:
+      - platform: mac
   desc_cn: 强大的离线词典与生词本，支持扩展词库
   desc_en: Powerful offline dictionary with vocabulary notebook and add-on dictionaries
+
 - id: ludashi
   name: 鲁大师
   category: System Utilities
@@ -1310,17 +1385,23 @@ packages:
   editions:
   - cn
   homepage: https://www.yinxiang.com/
-  fetcher: download_page
+  fetcher: package_manifest
+  source_ids:
+    winget: Evernote.Evernote.CN
+    brew: yinxiangbiji
   args:
-    platforms:
-    - platform: win-x64
-      download_url: https://www.yinxiang.com/
-      link_kind: landing_page
-    - platform: mac-universal
-      download_url: https://www.yinxiang.com/
-      link_kind: landing_page
+    sources:
+    - provider: winget
+      package: Evernote.Evernote.CN
+      platforms:
+      - platform: win-x86
+    - provider: brew
+      package: yinxiangbiji
+      platforms:
+      - platform: mac
   desc_cn: 老牌云笔记应用，多端同步与全文检索
   desc_en: Veteran cloud note app with cross-device sync and full-text search
+
 - id: dida
   name: 滴答清单
   category: Productivity
@@ -1392,6 +1473,8 @@ packages:
   - cn
   homepage: https://cloud.189.cn/
   fetcher: download_page
+  source_ids:
+    brew: cloud189
   args:
     platforms:
     - platform: win-x64
@@ -1402,6 +1485,7 @@ packages:
       link_kind: landing_page
   desc_cn: 中国电信旗下网盘，大容量备份与高速下载
   desc_en: China Telecom cloud drive with large-capacity backup and fast download
+
 - id: cajviewer
   name: CAJViewer
   category: Productivity
@@ -1422,31 +1506,40 @@ packages:
   editions:
   - cn
   homepage: https://lemon.qq.com/
-  fetcher: download_page
+  fetcher: package_manifest
+  source_ids:
+    brew: tencent-lemon
   args:
+    provider: brew
+    package: tencent-lemon
     platforms:
-    - platform: mac-universal
-      download_url: https://lemon.qq.com/
-      link_kind: landing_page
+    - platform: mac
   desc_cn: 腾讯出品的 macOS 清理工具，深度垃圾清理与监控
   desc_en: macOS cleanup tool by Tencent with deep junk cleaning and monitoring
+
 - id: edrawmax
   name: 亿图图示
   category: Productivity
   editions:
   - cn
   homepage: https://www.edrawsoft.cn/edrawmax/
-  fetcher: download_page
+  fetcher: package_manifest
+  source_ids:
+    winget: EdrawSoft.EdrawMax.CN
+    brew: wondershare-edrawmax
   args:
-    platforms:
-    - platform: win-x64
-      download_url: https://www.edrawsoft.cn/edrawmax/
-      link_kind: landing_page
-    - platform: mac-universal
-      download_url: https://www.edrawsoft.cn/edrawmax/
-      link_kind: landing_page
+    sources:
+    - provider: winget
+      package: EdrawSoft.EdrawMax.CN
+      platforms:
+      - platform: win-x64
+    - provider: brew
+      package: wondershare-edrawmax
+      platforms:
+      - platform: mac
   desc_cn: 全能图形图表绘制软件，海量模板与符号库
   desc_en: All-in-one diagram software with abundant templates and symbol libraries
+
 - id: siyuan
   name: 思源笔记
   category: Productivity

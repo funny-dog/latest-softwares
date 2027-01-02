@@ -285,8 +285,8 @@
         "intl"
       ],
       "platforms": [
-        "win-x64",
-        "mac-universal",
+        "win-x86",
+        "mac",
         "linux-x64"
       ]
     },
@@ -299,7 +299,7 @@
       ],
       "platforms": [
         "win-x64",
-        "mac-universal",
+        "mac",
         "linux-x64"
       ]
     },
@@ -347,7 +347,7 @@
       ],
       "platforms": [
         "win-x64",
-        "mac-universal"
+        "mac"
       ]
     },
     {
@@ -359,7 +359,8 @@
       ],
       "platforms": [
         "win-x64",
-        "mac-universal",
+        "mac-arm64",
+        "mac-x64",
         "linux-x64"
       ]
     },
@@ -423,7 +424,8 @@
       ],
       "platforms": [
         "win-x64",
-        "mac-universal",
+        "mac-arm64",
+        "mac-x64",
         "linux-x64"
       ]
     },
@@ -737,7 +739,7 @@
       ],
       "platforms": [
         "win-x64",
-        "mac-arm64",
+        "mac",
         "linux-x64"
       ]
     },
@@ -869,7 +871,8 @@
       ],
       "platforms": [
         "win-x64",
-        "mac-universal",
+        "mac-arm64",
+        "mac-x64",
         "linux-x64"
       ]
     },

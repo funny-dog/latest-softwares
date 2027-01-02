@@ -25,8 +25,9 @@ htmlcov/
 # 一次性批量导入脚本不属于同步/部署运行链路
 scripts/add_*.py
 
-# 链接巡检报告由 CI artifact 保存，本地运行时不入库
+# 链接巡检与漂移诊断报告由 CI artifact 保存，本地运行时不入库
 data/link-health.json
+data/drift-report.json
 
 # 结构化同步日志（运行时追加，不入库）
 data/sync_errors.jsonl
